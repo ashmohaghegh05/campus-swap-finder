@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>The Third Trade — Campus Swap Planner</title>
+  <style>
+    :root {
+      --paper: #f6f3eb;
+      --paper-deep: #eee9dc;
+      --ink: #182c27;
+      --muted: #64716b;
+      --green: #1f5748;
+      --green-dark: #164436;
+      --green-soft: #e5efe7;
+      --orange: #f2764a;
+      --orange-soft: #fce9df;
+      --card: #fffefa;
+      --line: #d8ded7;
+      --red: #963b36;
+      --red-soft: #fbe8e5;
+      --shadow: 0 14px 34px rgba(24, 44, 39, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(242, 118, 74, .10), transparent 18rem),
+        var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, textarea { font: inherit; }
+
+    button { cursor: pointer; }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 243, 235, .88);
+    }
+
+    .header-inner, main, footer {
+      width: min(1160px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 850;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 20px;
+      transform: rotate(-5deg);
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    main { padding: 52px 0 74px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(44px, 7vw, 78px);
+      line-height: .98;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .hero-copy {
+      max-width: 630px;
+      color: #495852;
+      font-size: 17px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 23px;
+      border-radius: var(--radius-lg);
+      background: var(--green);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::after {
+      content: "↗";
+      position: absolute;
+      right: 12px;
+      bottom: -39px;
+      color: rgba(255,255,255,.11);
+      font-size: 150px;
+      font-weight: 900;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hero-card-label {
+      margin-bottom: 5px;
+      color: #cce2d5;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: .14em;
+      font-weight: 850;
+    }
+
+    .hero-card strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .hero-card p {
+      position: relative;
+      z-index: 1;
+      margin: 10px 0 0;
+      color: #e2eee6;
+      font-size: 13px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(310px, .8fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .pool-panel { padding: 25px; }
+    .form-panel {
+      position: sticky;
+      top: 18px;
+      padding: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2, .form-panel h2 {
+      margin-bottom: 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+
+    .section-heading p, .form-intro {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .count-pill {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border: 1px solid #cbd9ce;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 5px;
+      overflow: hidden;
+      margin: 0 0 22px;
+      border-radius: 99px;
+      background: var(--paper-deep);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), #6c9b74);
+      transition: width .2s ease;
+    }
+
+    .empty-state {
+      padding: 38px 22px;
+      border: 1px dashed #b7c6ba;
+      border-radius: var(--radius-md);
+      background: #fbfaf5;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 13px;
+      border-radius: 18px;
+      background: var(--orange-soft);
+      color: #a74d2e;
+      font-size: 27px;
+    }
+
+    .empty-state h3 {
+      margin-bottom: 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .empty-state p {
+      max-width: 410px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .participant-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .participant-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: white;
+      animation: appear .25s ease both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .participant-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .participant-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .participant-number {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .participant-name {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 16px;
+      font-weight: 850;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .text-button {
+      padding: 6px 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .text-button:hover { background: var(--green-soft); }
+    .text-button.remove { color: var(--red); }
+    .text-button.remove:hover { background: var(--red-soft); }
+
+    .exchange-lines {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .exchange-box {
+      min-width: 0;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--green-soft);
+    }
+
+    .exchange-box.wants { background: var(--orange-soft); }
+
+    .exchange-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .exchange-value {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    form { margin-top: 21px; }
+
+    .form-intro { margin: 0 0 17px; }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .optional {
+      color: var(--muted);
+      font-weight: 550;
+    }
+
+    input, textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 12px;
+      border: 1px solid #cbd3cb;
+      border-radius: 11px;
+      background: #fffefa;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    input::placeholder, textarea::placeholder { color: #929c95; }
+
+    .field-hint {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .primary-button, .secondary-button {
+      width: 100%;
+      min-height: 47px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 850;
+      transition: transform .15s, background .15s;
+    }
+
+    .primary-button {
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: white;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+
+    .primary-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: var(--green-dark);
+    }
+
+    .primary-button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+      box-shadow: none;
+    }
+
+    .secondary-button {
+      margin-top: 9px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--muted);
+    }
+
+    .secondary-button:hover { background: var(--paper); }
+
+    .feedback {
+      min-height: 0;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .feedback:not(:empty) {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .feedback.success:not(:empty) {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .next-step {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 14px;
+      background: #f2f0e8;
+    }
+
+    .next-step strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .next-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .next-step .coming {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: white;
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 20px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    footer strong { color: var(--green-dark); }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { max-width: 520px; }
+      .workspace { grid-template-columns: 1fr; }
+      .form-panel { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner, main, footer { width: min(100% - 26px, 1160px); }
+      .header-inner { min-height: 64px; }
+      .header-note { display: none; }
+      main { padding-top: 35px; }
+      h1 { font-size: clamp(43px, 14vw, 64px); }
+      .hero-copy { font-size: 15px; }
+      .pool-panel, .form-panel { padding: 18px; border-radius: 19px; }
+      .exchange-lines { grid-template-columns: 1fr; }
+      .participant-card { padding: 14px; }
+      .section-heading h2, .form-panel h2 { font-size: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="The Third Trade home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>THE THIRD TRADE</span>
+      </a>
+      <span class="header-note">A smarter little campus swap board</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Campus swap planner · First slice</p>
+        <h1 id="page-title">Find the exchange a <em>direct swap</em> would miss.</h1>
+        <p class="hero-copy">
+          Add what people have and what they’re looking for. A third person might be the
+          missing link. Start by building your group’s swap pool.
+        </p>
+      </div>
+      <aside class="hero-card" aria-label="How the swap planner works">
+        <p class="hero-card-label">The idea is simple</p>
+        <strong>One group.<br>Better possibilities.</strong>
+        <p>Up to 10 listings, saved in this browser while you organize the pool.</p>
+      </aside>
+    </section>
+
+    <section class="workspace" aria-label="Swap pool workspace">
+      <div class="panel pool-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Your swap pool</h2>
+            <p>Compare each person’s offer with what they hope to find.</p>
+          </div>
+          <span class="count-pill" id="participant-count">0 / 10 listings</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">↔</div>
+          <h3>Your swap board starts here.</h3>
+          <p>Add at least two people to begin comparing offers and requests. Your pool is saved in this browser.</p>
+        </div>
+
+        <div id="participant-list" class="participant-list" aria-live="polite"></div>
+
+        <div class="next-step">
+          <strong>Coming next: reviewed matches and complete trades</strong>
+          <p>This first slice collects and saves the group’s listings. Match suggestions and trade results will be added in the next build steps.</p>
+          <span class="coming">Planning the exchange</span>
+        </div>
+      </div>
+
+      <aside class="panel form-panel">
+        <p class="eyebrow">Build your pool</p>
+        <h2 id="form-title">Add someone to the swap</h2>
+        <p class="form-intro">One offer and one request per participant in this first version.</p>
+
+        <form id="listing-form" novalidate>
+          <div class="field">
+            <label for="person-name">Participant name or label</label>
+            <input id="person-name" name="personName" maxlength="50" placeholder="e.g. Maya or Room 214" required>
+          </div>
+
+          <div class="field">
+            <label for="offer">What are they offering?</label>
+            <input id="offer" name="offer" maxlength="100" placeholder="e.g. Adjustable desk lamp" required>
+          </div>
+
+          <div class="field">
+            <label for="offer-details">Offer details <span class="optional">(optional)</span></label>
+            <textarea id="offer-details" name="offerDetails" maxlength="240" placeholder="Condition, size, color, or useful details"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="request">What are they looking for?</label>
+            <input id="request" name="request" maxlength="100" placeholder="e.g. Small standing mirror" required>
+          </div>
+
+          <div class="field">
+            <label for="requirements">Requirements <span class="optional">(optional)</span></label>
+            <textarea id="requirements" name="requirements" maxlength="240" placeholder="What must be true for an item to work for them?"></textarea>
+            <p class="field-hint">Be specific if a detail matters, like “wireless” or “fits under a bed.”</p>
+          </div>
+
+          <button class="primary-button" id="submit-button" type="submit">Add listing</button>
+          <button class="secondary-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <strong>The Third Trade</strong> · Find the exchange a direct swap would miss.
+  </footer>
+
+  <script>
+    const storageKey = "thirdTradePool";
+    const form = document.querySelector("#listing-form");
+    const nameInput = document.querySelector("#person-name");
+    const offerInput = document.querySelector("#offer");
+    const offerDetailsInput = document.querySelector("#offer-details");
+    const requestInput = document.querySelector("#request");
+    const requirementsInput = document.querySelector("#requirements");
+    const list = document.querySelector("#participant-list");
+    const emptyState = document.querySelector("#empty-state");
+    const countLabel = document.querySelector("#participant-count");
+    const progressFill = document.querySelector("#progress-fill");
+    const feedback = document.querySelector("#feedback");
+    const formTitle = document.querySelector("#form-title");
+    const submitButton = document.querySelector("#submit-button");
+    const cancelEditButton = document.querySelector("#cancel-edit");
+
+    let participants = loadParticipants();
+    let editingId = null;
+
+    function loadParticipants() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        const parsed = saved ? JSON.parse(saved) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.error("Could not load saved swap pool:", error);
+        return [];
+      }
+    }
+
+    function saveParticipants() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(participants));
+        return true;
+      } catch (error) {
+        console.error("Could not save swap pool:", error);
+        showFeedback("The browser could not save this pool. Check available site storage and try again.");
+        return false;
+      }
+    }
+
+    function showFeedback(message, type = "error") {
+      feedback.textContent = message;
+      feedback.classList.toggle("success", type === "success");
+    }
+
+    function clearFeedback() {
+      feedback.textContent = "";
+      feedback.classList.remove("success");
+    }
+
+    function createTextElement(tagName, className, text) {
+      const element = document.createElement(tagName);
+      element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    function renderParticipants() {
+      list.replaceChildren();
+      emptyState.hidden = participants.length > 0;
+      countLabel.textContent = `${participants.length} / 10 listings`;
+      progressFill.style.width = `${participants.length * 10}%`;
+      submitButton.disabled = participants.length >= 10 && editingId === null;
+
+      participants.forEach((person, index) => {
+        const card = document.createElement("article");
+        card.className = "participant-card";
+
+        const top = document.createElement("div");
+        top.className = "participant-top";
+
+        const identity = document.createElement("div");
+        identity.className = "participant-name-wrap";
+
+        identity.appendChild(createTextElement("span", "participant-number", String(index + 1)));
+        identity.appendChild(createTextElement("h3", "participant-name", person.name));
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const editButton = createTextElement("button", "text-button", "Edit");
+        editButton.type = "button";
+        editButton.setAttribute("aria-label", `Edit ${person.name}'s listing`);
+        editButton.addEventListener("click", () => startEditing(person.id));
+
+        const removeButton = createTextElement("button", "text-button remove", "Remove");
+        removeButton.type = "button";
+        removeButton.setAttribute("aria-label", `Remove ${person.name}'s listing`);
+        removeButton.addEventListener("click", () => removeParticipant(person.id));
+
+        actions.append(editButton, removeButton);
+        top.append(identity, actions);
+
+        const exchangeLines = document.createElement("div");
+        exchangeLines.className = "exchange-lines";
+
+        const offerBox = document.createElement("div");
+        offerBox.className = "exchange-box";
+        offerBox.append(
+          createTextElement("span", "exchange-label", "Offering"),
+          createTextElement("p", "exchange-value", person.offer)
+        );
+        if (person.offerDetails) {
+          offerBox.append(createTextElement("p", "field-hint", person.offerDetails));
+        }
+
+        const requestBox = document.createElement("div");
+        requestBox.className = "exchange-box wants";
+        requestBox.append(
+          createTextElement("span", "exchange-label", "Looking for"),
+          createTextElement("p", "exchange-value", person.request)
+        );
+        if (person.requirements) {
+          requestBox.append(createTextElement("p", "field-hint", `Needs: ${person.requirements}`));
+        }
+
+        exchangeLines.append(offerBox, requestBox);
+        card.append(top, exchangeLines);
+        list.append(card);
+      });
+    }
+
+    function resetForm() {
+      form.reset();
+      editingId = null;
+      formTitle.textContent = "Add someone to the swap";
+      submitButton.textContent = "Add listing";
+      cancelEditButton.hidden = true;
+      clearFeedback();
+      renderParticipants();
+    }
+
+    function startEditing(id) {
+      const person = participants.find(item => item.id === id);
+      if (!person) return;
+
+      editingId = id;
+      nameInput.value = person.name;
+      offerInput.value = person.offer;
+      offerDetailsInput.value = person.offerDetails;
+      requestInput.value = person.request;
+      requirementsInput.value = person.requirements;
+
+      formTitle.textContent = "Edit this listing";
+      submitButton.textContent = "Save changes";
+      cancelEditButton.hidden = false;
+      clearFeedback();
+      nameInput.focus();
+    }
+
+    function removeParticipant(id) {
+      const person = participants.find(item => item.id === id);
+      if (!person) return;
+
+      participants = participants.filter(item => item.id !== id);
+      if (!saveParticipants()) {
+        participants.push(person);
+        renderParticipants();
+        return;
+      }
+
+      if (editingId === id) resetForm();
+      else renderParticipants();
+
+      showFeedback(`${person.name}'s listing was removed.`, "success");
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      clearFeedback();
+
+      const values = {
+        name: nameInput.value.trim(),
+        offer: offerInput.value.trim(),
+        offerDetails: offerDetailsInput.value.trim(),
+        request: requestInput.value.trim(),
+        requirements: requirementsInput.value.trim()
+      };
+
+      if (!values.name) {
+        showFeedback("Add a participant name or label.");
+        nameInput.focus();
+        return;
+      }
+      if (!values.offer) {
+        showFeedback("Describe the item this participant is offering.");
+        offerInput.focus();
+        return;
+      }
+      if (!values.request) {
+        showFeedback("Describe what this participant is looking for.");
+        requestInput.focus();
+        return;
+      }
+
+      if (editingId) {
+        participants = participants.map(person =>
+          person.id === editingId ? { ...person, ...values } : person
+        );
+      } else {
+        if (participants.length >= 10) {
+          showFeedback("The swap pool is full. Remove a listing before adding another.");
+          return;
+        }
+
+        participants.push({
+          id: `person-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+          ...values
+        });
+      }
+
+      if (!saveParticipants()) {
+        participants = loadParticipants();
+        renderParticipants();
+        return;
+      }
+
+      const wasEditing = Boolean(editingId);
+      resetForm();
+      showFeedback(wasEditing ? "Listing updated and saved in this browser." : "Listing added and saved in this browser.", "success");
+    });
+
+    cancelEditButton.addEventListener("click", resetForm);
+
+    renderParticipants();
+  </script>
+</body>
+</html>
