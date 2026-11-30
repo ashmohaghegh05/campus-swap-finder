@@ -8,7 +8,6 @@
   <style>
     :root {
       --paper: #f6f3eb;
-      --paper-deep: #eee9dc;
       --ink: #182c27;
       --muted: #64716b;
       --green: #1f5748;
@@ -20,9 +19,8 @@
       --line: #d8ded7;
       --red: #963b36;
       --red-soft: #fbe8e5;
-      --shadow: 0 14px 34px rgba(24, 44, 39, 0.08);
-      --radius-lg: 24px;
-      --radius-md: 16px;
+      --shadow: 0 14px 34px rgba(24, 44, 39, .08);
+      --radius: 24px;
     }
 
     * { box-sizing: border-box; }
@@ -30,10 +28,11 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 85% 8%, rgba(242, 118, 74, .10), transparent 18rem),
+        radial-gradient(circle at 85% 8%, rgba(242,118,74,.10), transparent 18rem),
         var(--paper);
       color: var(--ink);
-      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     button, input, textarea { font: inherit; }
@@ -44,11 +43,7 @@
       outline-offset: 3px;
     }
 
-    .site-header {
-      border-bottom: 1px solid var(--line);
-      background: rgba(246, 243, 235, .88);
-    }
-
+    .site-header { border-bottom: 1px solid var(--line); }
     .header-inner, main, footer {
       width: min(1160px, calc(100% - 40px));
       margin-inline: auto;
@@ -82,15 +77,9 @@
       background: var(--green);
       color: white;
       font-size: 20px;
-      transform: rotate(-5deg);
     }
 
-    .header-note {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 650;
-    }
-
+    .header-note { color: var(--muted); font-size: 13px; font-weight: 650; }
     main { padding: 52px 0 74px; }
 
     .hero {
@@ -102,7 +91,7 @@
     }
 
     .eyebrow {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 8px;
       margin: 0 0 14px;
@@ -125,26 +114,18 @@
     h1 {
       max-width: 720px;
       margin-bottom: 16px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(44px, 7vw, 78px);
-      line-height: .98;
+      font: 600 clamp(44px, 7vw, 78px)/.98 Georgia, "Times New Roman", serif;
       letter-spacing: -.055em;
-      font-weight: 600;
     }
 
     h1 em { color: var(--green); font-weight: 500; }
-
-    .hero-copy {
-      max-width: 630px;
-      color: #495852;
-      font-size: 17px;
-    }
+    .hero-copy { max-width: 630px; color: #495852; font-size: 17px; }
 
     .hero-card {
       position: relative;
       overflow: hidden;
       padding: 23px;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius);
       background: var(--green);
       color: white;
       box-shadow: var(--shadow);
@@ -158,7 +139,6 @@
       color: rgba(255,255,255,.11);
       font-size: 150px;
       font-weight: 900;
-      line-height: 1;
       pointer-events: none;
     }
 
@@ -173,12 +153,10 @@
 
     .hero-card strong {
       display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      line-height: 1.1;
+      font: 600 24px/1.1 Georgia, "Times New Roman", serif;
     }
 
-    .hero-card p {
+    .hero-card p:last-child {
       position: relative;
       z-index: 1;
       margin: 10px 0 0;
@@ -195,43 +173,36 @@
 
     .panel {
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius);
       background: var(--card);
       box-shadow: var(--shadow);
     }
 
     .pool-panel { padding: 25px; }
+    .form-panel { position: sticky; top: 18px; padding: 24px; }
 
-    .form-panel {
-      position: sticky;
-      top: 18px;
-      padding: 24px;
-    }
-
-    .section-heading {
+    .section-heading, .participant-top, .match-heading, .match-card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 20px;
     }
+
+    .section-heading { margin-bottom: 20px; }
 
     .section-heading h2, .form-panel h2 {
       margin-bottom: 4px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 27px;
-      line-height: 1.1;
+      font: 600 27px/1.1 Georgia, "Times New Roman", serif;
       letter-spacing: -.035em;
-      font-weight: 600;
     }
 
-    .section-heading p, .form-intro {
+    .section-heading p, .form-intro, .match-heading p, .cycle-intro {
       margin-bottom: 0;
       color: var(--muted);
       font-size: 13px;
     }
 
-    .count-pill {
+    .count-pill, .badge {
       flex: 0 0 auto;
       padding: 7px 11px;
       border: 1px solid #cbd9ce;
@@ -240,7 +211,6 @@
       color: var(--green-dark);
       font-size: 12px;
       font-weight: 850;
-      font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
@@ -248,7 +218,7 @@
       overflow: hidden;
       margin: 0 0 22px;
       border-radius: 99px;
-      background: var(--paper-deep);
+      background: #eee9dc;
     }
 
     .progress-fill {
@@ -262,7 +232,7 @@
     .empty-state {
       padding: 38px 22px;
       border: 1px dashed #b7c6ba;
-      border-radius: var(--radius-md);
+      border-radius: 16px;
       background: #fbfaf5;
       text-align: center;
     }
@@ -279,55 +249,29 @@
       font-size: 27px;
     }
 
-    .empty-state h3 {
+    .empty-state h3, .match-heading h3, .cycle-panel h3 {
       margin-bottom: 6px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 23px;
-      font-weight: 600;
+      font: 600 23px Georgia, "Times New Roman", serif;
     }
 
-    .empty-state p {
-      max-width: 410px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .empty-state p { max-width: 410px; margin: auto; color: var(--muted); }
 
-    .participant-list { display: grid; gap: 13px; }
+    .participant-list, .match-list, .cycle-list { display: grid; gap: 13px; }
 
-    .participant-card {
-      padding: 18px;
+    .participant-card, .match-card, .cycle-card {
+      padding: 16px;
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: 16px;
       background: white;
-      animation: appear .25s ease both;
     }
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .participant-top { align-items: center; margin-bottom: 14px; }
 
-    .participant-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 15px;
-    }
-
-    .participant-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .participant-name-wrap { display: flex; align-items: center; gap: 10px; }
     .participant-number {
       width: 31px;
       height: 31px;
       display: grid;
-      flex: 0 0 auto;
       place-items: center;
       border-radius: 11px;
       background: var(--green);
@@ -336,14 +280,8 @@
       font-weight: 850;
     }
 
-    .participant-name {
-      margin: 0;
-      overflow-wrap: anywhere;
-      font-size: 16px;
-      font-weight: 850;
-    }
-
-    .card-actions { display: flex; gap: 6px; }
+    .participant-name { margin: 0; font-size: 16px; font-weight: 850; }
+    .card-actions, .match-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .text-button {
       padding: 6px 9px;
@@ -359,19 +297,8 @@
     .text-button.remove { color: var(--red); }
     .text-button.remove:hover { background: var(--red-soft); }
 
-    .exchange-lines {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
-    .exchange-box {
-      min-width: 0;
-      padding: 12px 13px;
-      border-radius: 12px;
-      background: var(--green-soft);
-    }
-
+    .exchange-lines { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .exchange-box { min-width: 0; padding: 12px 13px; border-radius: 12px; background: var(--green-soft); }
     .exchange-box.wants { background: var(--orange-soft); }
 
     .exchange-label {
@@ -384,24 +311,14 @@
       font-weight: 900;
     }
 
-    .exchange-value {
-      margin: 0;
-      overflow-wrap: anywhere;
-      font-size: 13px;
-      font-weight: 750;
-    }
+    .exchange-value { margin: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 750; }
+    .detail { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
 
     form { margin-top: 21px; }
     .form-intro { margin: 0 0 17px; }
     .field { margin-bottom: 14px; }
 
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 12px;
-      font-weight: 850;
-    }
-
+    label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 850; }
     .optional { color: var(--muted); font-weight: 550; }
 
     input, textarea {
@@ -417,12 +334,7 @@
 
     textarea { min-height: 72px; resize: vertical; }
     input::placeholder, textarea::placeholder { color: #929c95; }
-
-    .field-hint {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .field-hint { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
 
     .primary-button, .secondary-button {
       width: 100%;
@@ -431,7 +343,6 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 850;
-      transition: transform .15s, background .15s;
     }
 
     .primary-button {
@@ -441,16 +352,8 @@
       box-shadow: 0 4px 0 var(--green-dark);
     }
 
-    .primary-button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      background: var(--green-dark);
-    }
-
-    .primary-button:disabled {
-      cursor: not-allowed;
-      opacity: .55;
-      box-shadow: none;
-    }
+    .primary-button:hover:not(:disabled) { background: var(--green-dark); }
+    .primary-button:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; }
 
     .secondary-button {
       margin-top: 9px;
@@ -459,127 +362,23 @@
       color: var(--muted);
     }
 
-    .secondary-button:hover { background: var(--paper); }
-
-    .feedback {
-      min-height: 0;
-      margin: 0;
-      font-size: 12px;
-    }
-
-    .feedback:not(:empty) {
-      margin: 12px 0 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--red-soft);
-      color: var(--red);
-      font-weight: 700;
-    }
-
-    .feedback.success:not(:empty) {
-      background: var(--green-soft);
-      color: var(--green-dark);
-    }
+    .feedback, .match-status { min-height: 20px; margin: 12px 0 0; font-size: 12px; }
+    .feedback:not(:empty) { padding: 10px 12px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-weight: 700; }
+    .feedback.success:not(:empty) { background: var(--green-soft); color: var(--green-dark); }
+    .match-status.error { color: var(--red); font-weight: 750; }
+    .match-status.success, .match-status.loading { color: var(--green-dark); font-weight: 750; }
 
     .match-panel, .cycle-panel {
       margin-top: 22px;
       padding: 20px;
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: 16px;
       background: #fbfaf5;
     }
 
-    .match-heading {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-
-    .match-heading h3, .cycle-panel h3 {
-      margin: 0 0 4px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 21px;
-      font-weight: 600;
-    }
-
-    .match-heading p, .cycle-intro {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .match-status {
-      min-height: 20px;
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .match-status.error { color: var(--red); font-weight: 750; }
-    .match-status.success { color: var(--green-dark); font-weight: 750; }
-    .match-status.loading { color: var(--green-dark); font-weight: 750; }
-
-    .match-list, .cycle-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 13px;
-    }
-
-    .match-card, .cycle-card {
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: white;
-    }
-
-    .match-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .match-card h4, .cycle-card h4 {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .match-badge, .decision-badge {
-      flex: 0 0 auto;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      font-size: 10px;
-      font-weight: 850;
-    }
-
-    .match-badge.clarify { background: var(--orange-soft); color: #8b452d; }
-    .decision-badge.rejected, .decision-badge.dismissed {
-      background: var(--red-soft);
-      color: var(--red);
-    }
-    .decision-badge.followup {
-      background: var(--orange-soft);
-      color: #8b452d;
-    }
-
-    .match-reason {
-      margin: 8px 0 0;
-      color: #495852;
-      font-size: 12px;
-    }
-
-    .match-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 11px;
-    }
-
+    .match-heading { margin-bottom: 12px; }
+    .match-heading h3, .cycle-panel h3 { margin: 0 0 4px; font-size: 21px; }
+    .match-actions { margin-top: 11px; }
     .match-action {
       min-height: 36px;
       padding: 7px 11px;
@@ -591,49 +390,21 @@
       font-weight: 800;
     }
 
-    .match-action.accept {
-      border-color: var(--green);
-      background: var(--green);
-      color: white;
-    }
-
-    .match-action:hover { filter: brightness(.97); }
+    .match-action.accept { border-color: var(--green); background: var(--green); color: white; }
+    .badge.clarify { border: 0; background: var(--orange-soft); color: #8b452d; }
+    .badge.rejected { border: 0; background: var(--red-soft); color: var(--red); }
+    .match-reason { margin: 8px 0 0; color: #495852; font-size: 12px; }
     .cycle-panel { background: var(--green-soft); }
-    .cycle-panel[hidden] { display: none; }
+    .cycle-panel[hidden], [hidden] { display: none !important; }
+    .cycle-route { display: grid; gap: 7px; margin: 11px 0 0; padding-left: 18px; }
+    .cycle-route li { color: #33473e; font-size: 12px; }
 
-    .cycle-route {
-      display: grid;
-      gap: 7px;
-      margin: 11px 0 0;
-      padding-left: 18px;
-    }
-
-    .cycle-route li { padding-left: 2px; color: #33473e; font-size: 12px; }
-
-    .match-empty {
-      margin: 12px 0 0;
-      padding: 14px;
-      border: 1px dashed #b7c6ba;
-      border-radius: 12px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 12px;
-    }
-
-    footer {
-      padding: 20px 0 34px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-
+    footer { padding: 20px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; text-align: center; }
     footer strong { color: var(--green-dark); }
 
     @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; }
+      .hero, .workspace { grid-template-columns: 1fr; }
       .hero-card { max-width: 520px; }
-      .workspace { grid-template-columns: 1fr; }
       .form-panel { position: static; }
     }
 
@@ -645,18 +416,11 @@
       h1 { font-size: clamp(43px, 14vw, 64px); }
       .hero-copy { font-size: 15px; }
       .pool-panel, .form-panel { padding: 18px; border-radius: 19px; }
-      .match-panel, .cycle-panel { padding: 15px; }
       .exchange-lines { grid-template-columns: 1fr; }
-      .participant-card { padding: 14px; }
-      .section-heading h2, .form-panel h2 { font-size: 24px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -684,7 +448,7 @@
       <aside class="hero-card" aria-label="How the swap planner works">
         <p class="hero-card-label">The idea is simple</p>
         <strong>One group.<br>Better possibilities.</strong>
-        <p>Up to 10 listings, saved in this browser while you organize the pool.</p>
+        <p>Up to 25 listings, saved in this browser while you organize the pool.</p>
       </aside>
     </section>
 
@@ -695,7 +459,7 @@
             <h2>Your swap pool</h2>
             <p>Compare each person’s offer with what they hope to find.</p>
           </div>
-          <span class="count-pill" id="participant-count">0 / 10 listings</span>
+          <span class="count-pill" id="participant-count">0 / 25 listings</span>
         </div>
 
         <div class="progress-track" aria-hidden="true">
@@ -717,8 +481,12 @@
               <p>Review every idea yourself. Only matches you accept can form a trade.</p>
             </div>
           </div>
-          <button class="primary-button" id="suggest-matches" type="button" disabled>Suggest matches with AI</button>
-          <p class="match-status" id="match-status" role="status" aria-live="polite">Add at least two listings to compare offers and requests.</p>
+          <button class="primary-button" id="suggest-matches" type="button" disabled>
+            Suggest matches with AI
+          </button>
+          <p class="match-status" id="match-status" role="status" aria-live="polite">
+            Add at least two listings to compare offers and requests.
+          </p>
           <div class="match-list" id="match-list"></div>
         </section>
 
@@ -737,30 +505,25 @@
         <form id="listing-form" novalidate>
           <div class="field">
             <label for="person-name">Participant name or label</label>
-            <input id="person-name" name="personName" maxlength="50" placeholder="e.g. Maya or Room 214" required>
+            <input id="person-name" maxlength="50" placeholder="e.g. Maya or Room 214" required>
           </div>
-
           <div class="field">
             <label for="offer">What are they offering?</label>
-            <input id="offer" name="offer" maxlength="100" placeholder="e.g. Adjustable desk lamp" required>
+            <input id="offer" maxlength="100" placeholder="e.g. Adjustable desk lamp" required>
           </div>
-
           <div class="field">
             <label for="offer-details">Offer details <span class="optional">(optional)</span></label>
-            <textarea id="offer-details" name="offerDetails" maxlength="240" placeholder="Condition, size, color, or useful details"></textarea>
+            <textarea id="offer-details" maxlength="240" placeholder="Condition, size, color, or useful details"></textarea>
           </div>
-
           <div class="field">
             <label for="request">What are they looking for?</label>
-            <input id="request" name="request" maxlength="100" placeholder="e.g. Small standing mirror" required>
+            <input id="request" maxlength="100" placeholder="e.g. Small standing mirror" required>
           </div>
-
           <div class="field">
             <label for="requirements">Requirements <span class="optional">(optional)</span></label>
-            <textarea id="requirements" name="requirements" maxlength="240" placeholder="What must be true for an item to work for them?"></textarea>
+            <textarea id="requirements" maxlength="240" placeholder="What must be true for an item to work for them?"></textarea>
             <p class="field-hint">Be specific if a detail matters, like “wireless” or “fits under a bed.”</p>
           </div>
-
           <button class="primary-button" id="submit-button" type="submit">Add listing</button>
           <button class="secondary-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
           <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
@@ -769,44 +532,43 @@
     </section>
   </main>
 
-  <footer>
-    <strong>The Third Trade</strong> · Find the exchange a direct swap would miss.
-  </footer>
+  <footer><strong>The Third Trade</strong> · Find the exchange a direct swap would miss.</footer>
 
   <script>
+    const MAX_LISTINGS = 25;
     const storageKey = "thirdTradePool";
     const matchStorageKey = "thirdTradeMatchReview";
-    const form = document.querySelector("#listing-form");
-    const nameInput = document.querySelector("#person-name");
-    const offerInput = document.querySelector("#offer");
-    const offerDetailsInput = document.querySelector("#offer-details");
-    const requestInput = document.querySelector("#request");
-    const requirementsInput = document.querySelector("#requirements");
-    const list = document.querySelector("#participant-list");
-    const emptyState = document.querySelector("#empty-state");
-    const countLabel = document.querySelector("#participant-count");
-    const progressFill = document.querySelector("#progress-fill");
-    const feedback = document.querySelector("#feedback");
-    const formTitle = document.querySelector("#form-title");
-    const submitButton = document.querySelector("#submit-button");
-    const cancelEditButton = document.querySelector("#cancel-edit");
-    const suggestButton = document.querySelector("#suggest-matches");
-    const matchStatus = document.querySelector("#match-status");
-    const matchList = document.querySelector("#match-list");
-    const cyclePanel = document.querySelector("#cycle-panel");
-    const cycleList = document.querySelector("#cycle-list");
+
+    const $ = (selector) => document.querySelector(selector);
+    const form = $("#listing-form");
+    const nameInput = $("#person-name");
+    const offerInput = $("#offer");
+    const offerDetailsInput = $("#offer-details");
+    const requestInput = $("#request");
+    const requirementsInput = $("#requirements");
+    const list = $("#participant-list");
+    const emptyState = $("#empty-state");
+    const countLabel = $("#participant-count");
+    const progressFill = $("#progress-fill");
+    const feedback = $("#feedback");
+    const formTitle = $("#form-title");
+    const submitButton = $("#submit-button");
+    const cancelEditButton = $("#cancel-edit");
+    const suggestButton = $("#suggest-matches");
+    const matchStatus = $("#match-status");
+    const matchList = $("#match-list");
+    const cyclePanel = $("#cycle-panel");
+    const cycleList = $("#cycle-list");
 
     let participants = loadParticipants();
     let editingId = null;
     let matchData = loadMatchData();
     let isGeneratingMatches = false;
-    let poolRevision = 0;
 
     function loadParticipants() {
       try {
-        const saved = localStorage.getItem(storageKey);
-        const parsed = saved ? JSON.parse(saved) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(parsed) ? parsed.slice(0, MAX_LISTINGS) : [];
       } catch (error) {
         console.error("Could not load saved swap pool:", error);
         return [];
@@ -826,19 +588,14 @@
 
     function loadMatchData() {
       try {
-        const saved = localStorage.getItem(matchStorageKey);
-        const parsed = saved ? JSON.parse(saved) : null;
-
+        const parsed = JSON.parse(localStorage.getItem(matchStorageKey) || "null");
         if (!parsed || !Array.isArray(parsed.suggestions)) {
           return { hasGenerated: false, suggestions: [] };
         }
-
         return {
           hasGenerated: Boolean(parsed.hasGenerated),
           suggestions: parsed.suggestions.filter((item) =>
-            item &&
-            item.fromId &&
-            item.toId &&
+            item && item.fromId && item.toId &&
             ["possible", "needs clarification"].includes(item.status)
           )
         };
@@ -858,6 +615,13 @@
       }
     }
 
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
+    }
+
     function showFeedback(message, type = "error") {
       feedback.textContent = message;
       feedback.classList.toggle("success", type === "success");
@@ -868,28 +632,15 @@
       feedback.classList.remove("success");
     }
 
-    function createTextElement(tagName, className, text) {
-      const element = document.createElement(tagName);
-      element.className = className;
-      element.textContent = text;
-      return element;
-    }
-
     function setMatchStatus(message, type = "") {
       matchStatus.textContent = message;
       matchStatus.className = `match-status ${type}`.trim();
     }
 
     function invalidateMatchResults(message) {
-      poolRevision += 1;
       matchData = { hasGenerated: false, suggestions: [] };
-
-      try {
-        localStorage.removeItem(matchStorageKey);
-      } catch (error) {
-        console.error("Could not clear old match review:", error);
-      }
-
+      try { localStorage.removeItem(matchStorageKey); }
+      catch (error) { console.error("Could not clear old match review:", error); }
       setMatchStatus(message);
     }
 
@@ -900,395 +651,67 @@
         : "Suggest matches with AI";
     }
 
-    function makeMatchAction(label, style, onClick) {
-      const button = createTextElement("button", `match-action ${style}`.trim(), label);
-      button.type = "button";
-      button.addEventListener("click", onClick);
-      return button;
-    }
-
-    function renderMatchSuggestions() {
-      matchList.replaceChildren();
-      updateSuggestButton();
-
-      if (!matchData.hasGenerated) {
-        if (participants.length >= 2) {
-          setMatchStatus("Ready when you are. Ask AI to compare the current listings.");
-        } else {
-          setMatchStatus("Add at least two listings to compare offers and requests.");
-        }
-        return;
-      }
-
-      const peopleById = new Map(participants.map((person) => [person.id, person]));
-      const visibleSuggestions = matchData.suggestions.filter((suggestion) =>
-        peopleById.has(suggestion.fromId) && peopleById.has(suggestion.toId)
-      );
-
-      if (visibleSuggestions.length === 0) {
-        matchList.appendChild(createTextElement(
-          "p",
-          "match-empty",
-          "No suggestions were found for this pool. You can edit the listings and ask for new suggestions."
-        ));
-        return;
-      }
-
-      visibleSuggestions.forEach((suggestion, index) => {
-        const fromPerson = peopleById.get(suggestion.fromId);
-        const toPerson = peopleById.get(suggestion.toId);
-        const card = document.createElement("article");
-        card.className = "match-card";
-
-        const top = document.createElement("div");
-        top.className = "match-card-top";
-        top.appendChild(createTextElement(
-          "h4",
-          "",
-          `${fromPerson.name} offers ${fromPerson.offer} → ${toPerson.name}`
-        ));
-
-        top.appendChild(createTextElement(
-          "span",
-          `match-badge${suggestion.status === "needs clarification" ? " clarify" : ""}`,
-          suggestion.status === "possible" ? "Possible fit" : "Needs clarification"
-        ));
-
-        card.appendChild(top);
-        card.appendChild(createTextElement(
-          "p",
-          "match-reason",
-          suggestion.reason || "The descriptions may fit; review the details."
-        ));
-
-        if (suggestion.status === "needs clarification" && suggestion.missingInformation) {
-          card.appendChild(createTextElement(
-            "p",
-            "match-reason",
-            `Question to check: ${suggestion.missingInformation}`
-          ));
-        }
-
-        const actions = document.createElement("div");
-        actions.className = "match-actions";
-        const decision = suggestion.decision || "pending";
-
-        if (suggestion.status === "possible") {
-          if (decision === "accepted") {
-            actions.appendChild(createTextElement("span", "decision-badge", "Accepted for cycle search"));
-            actions.appendChild(makeMatchAction("Undo", "", () => setSuggestionDecision(index, "pending")));
-          } else if (decision === "rejected") {
-            actions.appendChild(createTextElement("span", "decision-badge rejected", "Rejected"));
-            actions.appendChild(makeMatchAction("Undo", "", () => setSuggestionDecision(index, "pending")));
-          } else {
-            actions.appendChild(makeMatchAction(
-              "Accept possible match",
-              "accept",
-              () => setSuggestionDecision(index, "accepted")
-            ));
-            actions.appendChild(makeMatchAction("Not a fit", "", () => setSuggestionDecision(index, "rejected")));
-          }
-        } else if (decision === "followup") {
-          actions.appendChild(createTextElement(
-            "span",
-            "decision-badge followup",
-            "Kept for follow-up; not used in cycles"
-          ));
-          actions.appendChild(makeMatchAction("Undo", "", () => setSuggestionDecision(index, "pending")));
-        } else if (decision === "dismissed") {
-          actions.appendChild(createTextElement("span", "decision-badge dismissed", "Dismissed"));
-          actions.appendChild(makeMatchAction("Undo", "", () => setSuggestionDecision(index, "pending")));
-        } else {
-          actions.appendChild(makeMatchAction(
-            "Keep for follow-up",
-            "accept",
-            () => setSuggestionDecision(index, "followup")
-          ));
-          actions.appendChild(makeMatchAction("Dismiss", "", () => setSuggestionDecision(index, "dismissed")));
-        }
-
-        card.appendChild(actions);
-        matchList.appendChild(card);
-      });
-    }
-
-    function setSuggestionDecision(index, decision) {
-      matchData.suggestions[index].decision = decision;
-      const saved = saveMatchData();
-      renderMatchSuggestions();
-      renderTradeCycles();
-
-      if (!saved) {
-        setMatchStatus(
-          "Your choice is shown for now, but this browser could not save it. Check browser storage.",
-          "error"
-        );
-      } else {
-        setMatchStatus("Your review is saved in this browser.", "success");
-      }
-    }
-
-    async function requestMatchSuggestions() {
-      if (participants.length < 2) {
-        setMatchStatus("Add at least two listings before asking for match suggestions.", "error");
-        return;
-      }
-
-      const requestRevision = poolRevision;
-      const participantsForRequest = participants.map((person) => ({ ...person }));
-
-      isGeneratingMatches = true;
-      updateSuggestButton();
-      setMatchStatus("AI is comparing the offers, requests, and stated requirements…", "loading");
-
-      try {
-        const apiResponse = await fetch("/api/suggest-matches", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ participants: participantsForRequest })
-        });
-
-        let result;
-        try {
-          result = await apiResponse.json();
-        } catch {
-          throw new Error("The suggestion service returned an unreadable response. Please try again.");
-        }
-
-        if (!apiResponse.ok) {
-          throw new Error(result.error || "The suggestion service could not complete the request.");
-        }
-
-        if (requestRevision !== poolRevision) {
-          setMatchStatus("The swap pool changed while suggestions were being created. Please try again.");
-          return;
-        }
-
-        if (!Array.isArray(result.suggestions)) {
-          throw new Error("The suggestion service returned an unexpected result. Please try again.");
-        }
-
-        const knownIds = new Set(participantsForRequest.map((person) => person.id));
-        const previousDecisions = new Map(
-          matchData.suggestions.map((item) => [
-            `${item.fromId}::${item.toId}`,
-            item.decision || "pending"
-          ])
-        );
-        const uniquePairs = new Set();
-
-        const suggestions = result.suggestions
-          .filter((item) =>
-            item &&
-            knownIds.has(String(item.fromId)) &&
-            knownIds.has(String(item.toId)) &&
-            String(item.fromId) !== String(item.toId) &&
-            ["possible", "needs clarification"].includes(item.status)
-          )
-          .filter((item) => {
-            const pair = `${item.fromId}::${item.toId}`;
-            if (uniquePairs.has(pair)) return false;
-            uniquePairs.add(pair);
-            return true;
-          })
-          .map((item) => ({
-            fromId: String(item.fromId),
-            toId: String(item.toId),
-            status: item.status,
-            reason: String(item.reason || "The descriptions may fit; review the details."),
-            missingInformation: String(item.missingInformation || ""),
-            decision: previousDecisions.get(`${item.fromId}::${item.toId}`) || "pending"
-          }));
-
-        matchData = { hasGenerated: true, suggestions };
-        const saved = saveMatchData();
-        renderMatchSuggestions();
-        renderTradeCycles();
-
-        if (!saved) {
-          setMatchStatus(
-            "Suggestions are ready, but this browser could not save them. Your review may be lost after refresh.",
-            "error"
-          );
-        } else if (suggestions.length === 0) {
-          setMatchStatus("No suggestions were found. You can revise the listings and try again.");
-        } else {
-          setMatchStatus(
-            `Found ${suggestions.length} suggestion${suggestions.length === 1 ? "" : "s"}. Review each one before using it.`,
-            "success"
-          );
-        }
-      } catch (error) {
-        console.error("Could not request swap suggestions:", error);
-        setMatchStatus(
-          error.message || "Could not reach the suggestion service. Check your connection and try again.",
-          "error"
-        );
-      } finally {
-        isGeneratingMatches = false;
-        updateSuggestButton();
-      }
-    }
-
-    function canonicalCycleKey(ids) {
-      const rotations = ids.map((_, index) => ids.slice(index).concat(ids.slice(0, index)));
-      rotations.sort((first, second) => first.join("|").localeCompare(second.join("|")));
-      return rotations[0].join("|");
-    }
-
-    function findAcceptedCycles() {
-      const knownIds = new Set(participants.map((person) => person.id));
-      const adjacency = new Map(participants.map((person) => [person.id, new Set()]));
-
-      for (const suggestion of matchData.suggestions) {
-        if (
-          suggestion.status === "possible" &&
-          suggestion.decision === "accepted" &&
-          knownIds.has(suggestion.fromId) &&
-          knownIds.has(suggestion.toId)
-        ) {
-          adjacency.get(suggestion.fromId).add(suggestion.toId);
-        }
-      }
-
-      const cycles = [];
-      const seen = new Set();
-
-      function addCycle(ids) {
-        const key = canonicalCycleKey(ids);
-        if (seen.has(key)) return;
-        seen.add(key);
-        cycles.push(ids);
-      }
-
-      for (const first of adjacency.keys()) {
-        for (const second of adjacency.get(first)) {
-          if (second !== first && adjacency.get(second).has(first)) {
-            addCycle([first, second]);
-          }
-
-          if (second === first) continue;
-
-          for (const third of adjacency.get(second)) {
-            if (
-              third !== first &&
-              third !== second &&
-              adjacency.get(third).has(first)
-            ) {
-              addCycle([first, second, third]);
-            }
-          }
-        }
-      }
-
-      return cycles;
-    }
-
-    function renderTradeCycles() {
-      cycleList.replaceChildren();
-      const cycles = findAcceptedCycles();
-      cyclePanel.hidden = cycles.length === 0;
-
-      if (cycles.length === 0) return;
-
-      const peopleById = new Map(participants.map((person) => [person.id, person]));
-
-      cycles.forEach((ids, index) => {
-        const card = document.createElement("article");
-        card.className = "cycle-card";
-        card.appendChild(createTextElement(
-          "h4",
-          "",
-          `${ids.length}-person exchange · Option ${index + 1}`
-        ));
-
-        const route = document.createElement("ol");
-        route.className = "cycle-route";
-
-        ids.forEach((id, position) => {
-          const giver = peopleById.get(id);
-          const receiver = peopleById.get(ids[(position + 1) % ids.length]);
-
-          route.appendChild(createTextElement(
-            "li",
-            "",
-            `${giver.name} gives ${giver.offer} to ${receiver.name}.`
-          ));
-        });
-
-        card.appendChild(route);
-        cycleList.appendChild(card);
-      });
-    }
-
     function renderParticipants() {
       list.replaceChildren();
       emptyState.hidden = participants.length > 0;
-      countLabel.textContent = `${participants.length} / 10 listings`;
-      progressFill.style.width = `${participants.length * 10}%`;
-      submitButton.disabled = participants.length >= 10 && editingId === null;
+      countLabel.textContent = `${participants.length} / ${MAX_LISTINGS} listings`;
+      progressFill.style.width = `${(participants.length / MAX_LISTINGS) * 100}%`;
+      submitButton.disabled = participants.length >= MAX_LISTINGS && editingId === null;
 
       participants.forEach((person, index) => {
-        const card = document.createElement("article");
-        card.className = "participant-card";
+        const card = el("article", "participant-card", "");
+        const top = el("div", "participant-top", "");
+        const identity = el("div", "participant-name-wrap", "");
+        identity.append(el("span", "participant-number", String(index + 1)));
+        identity.append(el("h3", "participant-name", person.name));
 
-        const top = document.createElement("div");
-        top.className = "participant-top";
+        const actions = el("div", "card-actions", "");
+        const edit = el("button", "text-button", "Edit");
+        edit.type = "button";
+        edit.setAttribute("aria-label", `Edit ${person.name}'s listing`);
+        edit.addEventListener("click", () => startEditing(person.id));
 
-        const identity = document.createElement("div");
-        identity.className = "participant-name-wrap";
-
-        identity.appendChild(createTextElement("span", "participant-number", String(index + 1)));
-        identity.appendChild(createTextElement("h3", "participant-name", person.name));
-
-        const actions = document.createElement("div");
-        actions.className = "card-actions";
-
-        const editButton = createTextElement("button", "text-button", "Edit");
-        editButton.type = "button";
-        editButton.setAttribute("aria-label", `Edit ${person.name}'s listing`);
-        editButton.addEventListener("click", () => startEditing(person.id));
-
-        const removeButton = createTextElement("button", "text-button remove", "Remove");
-        removeButton.type = "button";
-        removeButton.setAttribute("aria-label", `Remove ${person.name}'s listing`);
-        removeButton.addEventListener("click", () => removeParticipant(person.id));
-
-        actions.append(editButton, removeButton);
+        const remove = el("button", "text-button remove", "Remove");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Remove ${person.name}'s listing`);
+        remove.addEventListener("click", () => removeParticipant(person.id));
+        actions.append(edit, remove);
         top.append(identity, actions);
 
-        const exchangeLines = document.createElement("div");
-        exchangeLines.className = "exchange-lines";
+        const lines = el("div", "exchange-lines", "");
+        const offerBox = el("div", "exchange-box", "");
+        offerBox.append(el("span", "exchange-label", "Offering"));
+        offerBox.append(el("p", "exchange-value", person.offer));
+        if (person.offerDetails) offerBox.append(el("p", "detail", person.offerDetails));
 
-        const offerBox = document.createElement("div");
-        offerBox.className = "exchange-box";
-        offerBox.append(
-          createTextElement("span", "exchange-label", "Offering"),
-          createTextElement("p", "exchange-value", person.offer)
-        );
+        const requestBox = el("div", "exchange-box wants", "");
+        requestBox.append(el("span", "exchange-label", "Looking for"));
+        requestBox.append(el("p", "exchange-value", person.request));
+        if (person.requirements) requestBox.append(el("p", "detail", `Needs: ${person.requirements}`));
 
-        if (person.offerDetails) {
-          offerBox.append(createTextElement("p", "field-hint", person.offerDetails));
-        }
-
-        const requestBox = document.createElement("div");
-        requestBox.className = "exchange-box wants";
-        requestBox.append(
-          createTextElement("span", "exchange-label", "Looking for"),
-          createTextElement("p", "exchange-value", person.request)
-        );
-
-        if (person.requirements) {
-          requestBox.append(createTextElement("p", "field-hint", `Needs: ${person.requirements}`));
-        }
-
-        exchangeLines.append(offerBox, requestBox);
-        card.append(top, exchangeLines);
+        lines.append(offerBox, requestBox);
+        card.append(top, lines);
         list.append(card);
       });
 
       renderMatchSuggestions();
       renderTradeCycles();
+    }
+
+    function startEditing(id) {
+      const person = participants.find((item) => item.id === id);
+      if (!person) return;
+      editingId = id;
+      nameInput.value = person.name;
+      offerInput.value = person.offer;
+      offerDetailsInput.value = person.offerDetails || "";
+      requestInput.value = person.request;
+      requirementsInput.value = person.requirements || "";
+      formTitle.textContent = "Edit this listing";
+      submitButton.textContent = "Save changes";
+      cancelEditButton.hidden = false;
+      clearFeedback();
+      nameInput.focus();
     }
 
     function resetForm() {
@@ -1301,41 +724,19 @@
       renderParticipants();
     }
 
-    function startEditing(id) {
-      const person = participants.find((item) => item.id === id);
-      if (!person) return;
-
-      editingId = id;
-      nameInput.value = person.name;
-      offerInput.value = person.offer;
-      offerDetailsInput.value = person.offerDetails;
-      requestInput.value = person.request;
-      requirementsInput.value = person.requirements;
-
-      formTitle.textContent = "Edit this listing";
-      submitButton.textContent = "Save changes";
-      cancelEditButton.hidden = false;
-      clearFeedback();
-      nameInput.focus();
-    }
-
     function removeParticipant(id) {
       const person = participants.find((item) => item.id === id);
       if (!person) return;
-
+      const previous = participants;
       participants = participants.filter((item) => item.id !== id);
-
       if (!saveParticipants()) {
-        participants.push(person);
+        participants = previous;
         renderParticipants();
         return;
       }
-
       invalidateMatchResults("A listing changed. Generate fresh suggestions for the updated pool.");
-
       if (editingId === id) resetForm();
       else renderParticipants();
-
       showFeedback(`${person.name}'s listing was removed.`, "success");
     }
 
@@ -1351,34 +752,19 @@
         requirements: requirementsInput.value.trim()
       };
 
-      if (!values.name) {
-        showFeedback("Add a participant name or label.");
-        nameInput.focus();
-        return;
-      }
+      if (!values.name) return showFeedback("Add a participant name or label.");
+      if (!values.offer) return showFeedback("Describe the item this participant is offering.");
+      if (!values.request) return showFeedback("Describe what this participant is looking for.");
 
-      if (!values.offer) {
-        showFeedback("Describe the item this participant is offering.");
-        offerInput.focus();
-        return;
-      }
-
-      if (!values.request) {
-        showFeedback("Describe what this participant is looking for.");
-        requestInput.focus();
-        return;
-      }
-
+      const previous = participants;
       if (editingId) {
         participants = participants.map((person) =>
           person.id === editingId ? { ...person, ...values } : person
         );
       } else {
-        if (participants.length >= 10) {
-          showFeedback("The swap pool is full. Remove a listing before adding another.");
-          return;
+        if (participants.length >= MAX_LISTINGS) {
+          return showFeedback("The swap pool is full. Remove a listing before adding another.");
         }
-
         participants.push({
           id: `person-${Date.now()}-${Math.random().toString(16).slice(2)}`,
           ...values
@@ -1386,7 +772,7 @@
       }
 
       if (!saveParticipants()) {
-        participants = loadParticipants();
+        participants = previous;
         renderParticipants();
         return;
       }
@@ -1394,18 +780,244 @@
       const wasEditing = Boolean(editingId);
       invalidateMatchResults("The swap pool changed. Generate fresh suggestions for these listings.");
       resetForm();
-
       showFeedback(
-        wasEditing
-          ? "Listing updated and saved in this browser."
-          : "Listing added and saved in this browser.",
+        wasEditing ? "Listing updated and saved in this browser." : "Listing added and saved in this browser.",
         "success"
       );
     });
 
     cancelEditButton.addEventListener("click", resetForm);
-    suggestButton.addEventListener("click", requestMatchSuggestions);
 
+    function renderMatchSuggestions() {
+      matchList.replaceChildren();
+      updateSuggestButton();
+
+      if (!matchData.hasGenerated) {
+        setMatchStatus(participants.length >= 2
+          ? "Ready when you are. Ask AI to compare the current listings."
+          : "Add at least two listings to compare offers and requests.");
+        return;
+      }
+
+      const people = new Map(participants.map((person) => [person.id, person]));
+      const suggestions = matchData.suggestions.filter((item) =>
+        people.has(item.fromId) && people.has(item.toId)
+      );
+
+      if (!suggestions.length) {
+        matchList.append(el("p", "match-reason", "No possible matches came back for this pool. Edit the listings and ask for new suggestions."));
+        return;
+      }
+
+      suggestions.forEach((suggestion, index) => {
+        const from = people.get(suggestion.fromId);
+        const to = people.get(suggestion.toId);
+        const card = el("article", "match-card", "");
+        const top = el("div", "match-card-top", "");
+        top.append(el("h4", "", `${from.name} offers ${from.offer} → ${to.name}`));
+        top.append(el(
+          "span",
+          `badge${suggestion.status === "needs clarification" ? " clarify" : ""}`,
+          suggestion.status === "possible" ? "Possible fit" : "Needs clarification"
+        ));
+        card.append(top);
+        card.append(el("p", "match-reason", suggestion.reason || "The descriptions may fit; review the details."));
+        if (suggestion.status === "needs clarification" && suggestion.missingInformation) {
+          card.append(el("p", "match-reason", `Question to check: ${suggestion.missingInformation}`));
+        }
+
+        const actions = el("div", "match-actions", "");
+        const decision = suggestion.decision || "pending";
+        if (suggestion.status === "possible") {
+          if (decision === "accepted" || decision === "rejected") {
+            actions.append(el(
+              "span",
+              `badge${decision === "rejected" ? " rejected" : ""}`,
+              decision === "accepted" ? "Accepted for cycle search" : "Rejected"
+            ));
+            actions.append(makeAction("Undo", false, () => setDecision(index, "pending")));
+          } else {
+            actions.append(makeAction("Accept possible match", true, () => setDecision(index, "accepted")));
+            actions.append(makeAction("Not a fit", false, () => setDecision(index, "rejected")));
+          }
+        } else if (decision === "followup" || decision === "dismissed") {
+          actions.append(el(
+            "span",
+            `badge${decision === "dismissed" ? " rejected" : " clarify"}`,
+            decision === "followup" ? "Kept for follow-up" : "Dismissed"
+          ));
+          actions.append(makeAction("Undo", false, () => setDecision(index, "pending")));
+        } else {
+          actions.append(makeAction("Keep for follow-up", true, () => setDecision(index, "followup")));
+          actions.append(makeAction("Dismiss", false, () => setDecision(index, "dismissed")));
+        }
+
+        card.append(actions);
+        matchList.append(card);
+      });
+    }
+
+    function makeAction(label, accepted, callback) {
+      const button = el("button", `match-action${accepted ? " accept" : ""}`, label);
+      button.type = "button";
+      button.addEventListener("click", callback);
+      return button;
+    }
+
+    function setDecision(index, decision) {
+      matchData.suggestions[index].decision = decision;
+      const saved = saveMatchData();
+      renderMatchSuggestions();
+      renderTradeCycles();
+      setMatchStatus(
+        saved ? "Your review is saved in this browser." : "Your choice is shown, but this browser could not save it.",
+        saved ? "success" : "error"
+      );
+    }
+
+    async function requestMatchSuggestions() {
+      if (participants.length < 2) {
+        setMatchStatus("Add at least two listings before asking for suggestions.", "error");
+        return;
+      }
+
+      isGeneratingMatches = true;
+      updateSuggestButton();
+      setMatchStatus("AI is comparing the offers, requests, and stated requirements…", "loading");
+
+      try {
+        const response = await fetch("/api/suggest-matches", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ participants })
+        });
+
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error("The suggestion service returned an unreadable response. Please try again.");
+        }
+
+        if (!response.ok) {
+          throw new Error(result.error || "The suggestion service could not complete the request.");
+        }
+        if (!Array.isArray(result.suggestions)) {
+          throw new Error("The suggestion service returned an unexpected result.");
+        }
+
+        const knownIds = new Set(participants.map((person) => person.id));
+        const oldDecisions = new Map(
+          matchData.suggestions.map((item) => [
+            `${item.fromId}::${item.toId}`,
+            item.decision || "pending"
+          ])
+        );
+        const seen = new Set();
+
+        const suggestions = result.suggestions
+          .filter((item) =>
+            item &&
+            knownIds.has(String(item.fromId)) &&
+            knownIds.has(String(item.toId)) &&
+            String(item.fromId) !== String(item.toId) &&
+            ["possible", "needs clarification"].includes(item.status)
+          )
+          .filter((item) => {
+            const key = `${item.fromId}::${item.toId}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          })
+          .slice(0, 30)
+          .map((item) => ({
+            fromId: String(item.fromId),
+            toId: String(item.toId),
+            status: item.status,
+            reason: String(item.reason || "The descriptions may fit; review the details."),
+            missingInformation: String(item.missingInformation || ""),
+            decision: oldDecisions.get(`${item.fromId}::${item.toId}`) || "pending"
+          }));
+
+        matchData = { hasGenerated: true, suggestions };
+        const saved = saveMatchData();
+        renderMatchSuggestions();
+        renderTradeCycles();
+
+        if (!saved) {
+          setMatchStatus("Suggestions are ready, but this browser could not save them.", "error");
+        } else if (!suggestions.length) {
+          setMatchStatus("No suggestions were found. You can revise the listings and try again.");
+        } else {
+          setMatchStatus(`Found ${suggestions.length} suggestion${suggestions.length === 1 ? "" : "s"}. Review each one before using it.`, "success");
+        }
+      } catch (error) {
+        console.error("Could not request swap suggestions:", error);
+        setMatchStatus(error.message || "Could not reach the suggestion service. Check your connection and try again.", "error");
+      } finally {
+        isGeneratingMatches = false;
+        updateSuggestButton();
+      }
+    }
+
+    function canonicalCycleKey(ids) {
+      const rotations = ids.map((_, index) => ids.slice(index).concat(ids.slice(0, index)));
+      rotations.sort((a, b) => a.join("|").localeCompare(b.join("|")));
+      return rotations[0].join("|");
+    }
+
+    function findAcceptedCycles() {
+      const ids = new Set(participants.map((person) => person.id));
+      const edges = new Map(participants.map((person) => [person.id, new Set()]));
+
+      for (const item of matchData.suggestions) {
+        if (item.status === "possible" && item.decision === "accepted" &&
+            ids.has(item.fromId) && ids.has(item.toId)) {
+          edges.get(item.fromId).add(item.toId);
+        }
+      }
+
+      const cycles = [];
+      const seen = new Set();
+      const add = (route) => {
+        const key = canonicalCycleKey(route);
+        if (!seen.has(key)) { seen.add(key); cycles.push(route); }
+      };
+
+      for (const first of edges.keys()) {
+        for (const second of edges.get(first)) {
+          if (second !== first && edges.get(second).has(first)) add([first, second]);
+          for (const third of edges.get(second) || []) {
+            if (third !== first && third !== second && edges.get(third).has(first)) {
+              add([first, second, third]);
+            }
+          }
+        }
+      }
+      return cycles;
+    }
+
+    function renderTradeCycles() {
+      cycleList.replaceChildren();
+      const cycles = findAcceptedCycles();
+      cyclePanel.hidden = cycles.length === 0;
+      const people = new Map(participants.map((person) => [person.id, person]));
+
+      cycles.forEach((route, index) => {
+        const card = el("article", "cycle-card", "");
+        card.append(el("h4", "", `${route.length}-person exchange · Option ${index + 1}`));
+        const list = el("ol", "cycle-route", "");
+        route.forEach((id, position) => {
+          const giver = people.get(id);
+          const receiver = people.get(route[(position + 1) % route.length]);
+          list.append(el("li", "", `${giver.name} gives ${giver.offer} to ${receiver.name}.`));
+        });
+        card.append(list);
+        cycleList.append(card);
+      });
+    }
+
+    suggestButton.addEventListener("click", requestMatchSuggestions);
     renderParticipants();
   </script>
 </body>
