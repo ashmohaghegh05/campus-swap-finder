@@ -1000,7 +1000,18 @@
     function renderTradeCycles() {
       cycleList.replaceChildren();
       const cycles = findAcceptedCycles();
-      cyclePanel.hidden = cycles.length === 0;
+      cyclePanel.hidden = !matchData.hasGenerated;
+      if (cyclePanel.hidden) return;
+
+      if (cycles.length === 0) {
+        cycleList.append(el(
+          "p",
+          "match-reason",
+          "No complete trade found among your accepted matches. Review more possible matches to complete an exchange."
+        ));
+        return;
+      }
+
       const people = new Map(participants.map((person) => [person.id, person]));
 
       cycles.forEach((route, index) => {
