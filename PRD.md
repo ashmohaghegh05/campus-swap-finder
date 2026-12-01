@@ -246,3 +246,18 @@ Long, malformed, and incomplete responses may use labeled test fixtures. Documen
 The first version succeeds when an organizer can enter a pool of up to ten participants, review grounded AI-assisted match suggestions, accept or reject connections, and see accurate two-person or three-person trades calculated from accepted connections.
 
 The organizer must be able to understand who gives and receives each item, return to the pool in the same browser, and see clear messages when input or an API request fails.
+
+## Scope Change — December 1, 2026
+
+I increased the swap pool capacity from 10 to 25
+participants to accommodate larger student groups.
+
+Each participant still has one offered item and one
+requested item. Individual exchange cycles remain
+limited to two or three participants.
+
+The capacity test now checks that a 26th listing
+cannot be added.
+
+This change does not introduce shared accounts,
+a database, or longer exchange cycles.
