@@ -1,227 +1,120 @@
 # Design — The Third Trade
 
-## Design Vision
+## Design vision
 
-The Third Trade should feel like a beautifully organized campus swap board: warm, social, and clever. Its signature moment is revealing a trade that seemed impossible at first—especially a three-person cycle.
+The Third Trade should feel like a well-organized campus swap board. Its most important moment is revealing a trade that looked impossible as a direct swap, especially when a third person closes the loop.
 
-The interface should make the logic feel effortless. A student organizer must be able to answer these questions without guessing:
+The organizer should be able to answer four questions at a glance:
 
-- Who offers each item?
-- Whose request might it satisfy?
-- Has that connection been reviewed?
-- Does it form a complete trade?
-- What does each person give and receive?
+- Who offers each item, and who might want it?
+- Has the organizer reviewed the suggestion?
+- Do the accepted connections form a complete trade?
+- Who gives and receives each item?
 
-Use a refined editorial style with small playful details. Avoid a generic admin dashboard, a crowded marketplace look, or decoration that competes with the trade information.
+Use a warm editorial style with small playful details. Keep the focus on the listings, review decisions, and exchange steps.
 
-## Visual Identity
-
-### Color palette
-
-Use a warm paper background with dark evergreen text and a vivid persimmon accent. Add soft colors to distinguish item cards and review states.
+## Visual identity
 
 | Purpose | Color |
-|---|---|
+| --- | --- |
 | Page background | `#F6F3EB` — warm paper |
 | Main text | `#182C27` — deep evergreen |
 | Primary action | `#1F5748` — forest green |
-| Bright accent | `#F2764A` — persimmon |
-| Soft green surface | `#E5EFE7` |
-| Soft peach surface | `#FCE9DF` |
+| Accent and focus indicator | `#F2764A` — persimmon |
+| Offer surface | `#E5EFE7` — soft green |
+| Request surface | `#FCE9DF` — soft peach |
 | Card background | `#FFFEFA` |
-| Secondary text | `#65716A` |
+| Secondary text | `#64716B` |
 | Border | `#D8DED7` |
-| Error text | `#9B3434` |
+| Error text | `#963B36` |
 | Error surface | `#FBE8E5` |
 
-Use the palette consistently. Reserve persimmon for the main action, key highlights, and small moments of emphasis. Do not use color alone to communicate a status; pair it with a word or icon label.
+Use serif headings for the title and major sections. Use a readable system sans-serif for forms, listing details, buttons, and explanations. Rounded cards, fine borders, and restrained shadows should help organize information without making the app feel like an admin dashboard. Pair status colors with text labels.
 
-### Typography
-
-Use a strong, characterful serif or system-serif face for the project title and major section headings, paired with a clean system sans-serif for forms, item details, buttons, and explanatory text.
-
-Headings should give the app personality; the practical information should remain highly readable. Use tabular or clearly separated labels for item transfers so a result is easy to scan.
-
-### Shape and texture
-
-Use generous whitespace, fine borders, soft corners, and restrained shadows. A faint paper-like background treatment is appropriate if it is made with CSS and does not reduce contrast or readability.
-
-Cards should feel like carefully arranged swap cards—not floating dashboard tiles. Use a small numbered marker, label, or subtle edge accent to distinguish participants and steps in a trade.
-
-## Page Structure
+## Page structure
 
 ### 1. Header and introduction
 
-At the top, show:
-
-- The Third Trade wordmark
-- A short line: **Find the exchange a direct swap would miss.**
-- A brief explanation that the organizer enters a small group’s offers and requests to discover possible complete exchanges
-
-Use a simple brand mark inspired by three connected dots or a circular exchange path. Build it from text or CSS; no external image library is needed.
-
-The header should feel distinctive but compact so the participant form is visible quickly.
+Show the **The Third Trade** wordmark with a simple arrow mark. Lead with **Find the exchange a direct swap would miss.** Explain that the organizer adds offers and requests, then reviews suggestions to see whether the group can make a complete trade. Keep the header compact and make it clear that the pool is saved in the current browser.
 
 ### 2. Swap pool
 
-Make the participant pool the first useful working area.
+Use **Your swap pool** as the heading. Show the count as `3 / 25 listings`, with a progress bar to reinforce the limit. The count describes the size of the pool, not the number of people in an individual trade.
 
-Show the current count as **3 of 10 listings**, with a clear visual indicator of the limit. Do not imply that only three people can participate; the pool supports up to ten listings.
+Each listing shows the participant’s label and two clearly marked sides:
 
-Each participant card should make the person’s two sides immediately distinguishable:
+- **Offering** — the item and any details.
+- **Looking for** — the requested item and any requirements.
 
-- **OFFERING** — the item and its details
-- **LOOKING FOR** — the requested item and requirements
+Display the two sides next to each other on wider screens and stack them on narrow screens. Keep **Edit** and **Remove** visible. Editing opens the existing listing in the form without making the organizer retype it.
 
-Use a two-column arrangement inside each card on wide screens and a stacked arrangement on phones. Give the offered and wanted sides different soft surface colors, while maintaining readable text contrast.
-
-Keep **Edit** and **Remove** actions visible and clearly labeled. Editing should retain the participant’s existing information in the form.
+Place **Clear Pool** next to the count as a secondary action. Disable it when the pool is empty. Ask for confirmation before clearing saved listings and reviews. Cancel leaves everything unchanged. After confirming, show that the pool was cleared and return to the empty state.
 
 ### 3. Add or edit listing form
 
-Use a clear heading such as **Add someone to the swap** or **Edit this listing**.
-
-Group the fields into a logical sequence:
+Use **Add someone to the swap** or **Edit this listing** as the heading. Keep the fields in this order:
 
 1. Participant name or label
 2. Offered item
-3. Details about the item
-4. Wanted item
-5. Requirements for an acceptable match
+3. Offer details
+4. Requested item
+5. Requirements
 
-Use visible labels, short example text, and concise helper text. Make it clear that one offer and one request are supported per participant in this version.
-
-The main button should say **Add listing** or **Save changes**. Place validation text beside the field that needs attention, and preserve all other entered values when validation fails.
+Give each field a visible label and mark optional fields. Use short examples to help the organizer describe a requirement. Use **Add listing** or **Save changes** for the primary action and show **Cancel edit** while editing. If a required field is missing, identify it in the feedback message and preserve the other entries.
 
 ### 4. AI match suggestions
 
-Give this section its own heading: **Possible matches**.
+Use the heading **AI match suggestions**. Explain that the organizer must review suggestions before they can form a trade.
 
-Explain briefly that AI suggestions compare descriptions and requirements, and that the organizer must review them before they can form a trade.
+Each card shows who offers the item, the item itself, and whose request it might satisfy. Keep the explanation short when possible and visually secondary to that information.
 
-Each suggestion should show the connection as a simple visual exchange:
+| Review state | What the organizer sees or can do |
+| --- | --- |
+| **Possible fit** | **Accept possible match** or **Not a fit** |
+| **Needs clarification** | A question about the missing detail and the options **Keep for follow-up** or **Dismiss** |
+| Reviewed suggestion | A visible decision label and an **Undo** action |
 
-**Person offering → item → person whose request may fit**
+An unresolved suggestion must not look accepted. An explicitly incompatible pairing should not appear as something worth following up on.
 
-Include:
+### 5. Possible exchange circles
 
-- The two participant labels
-- The offered item
-- The short AI explanation
-- Missing information or conflicting requirements, when present
-- A visible review label: **Needs review**, **Accepted**, **Rejected**, or **Needs clarification**
-- Clearly labeled **Accept**, **Reject**, and **Needs clarification** actions
+Use **Possible exchange circles** as the results heading. Update this section automatically when the organizer accepts or undoes a match. There is no separate **Find Trades** button.
 
-Do not make an uncertain suggestion look confirmed. Keep the model explanation visually secondary to the actual item and participant information.
+Label each result as a **2-person** or **3-person** exchange. Show the transfers in a numbered list so the organizer can understand the trade without tracing arrows:
 
-When the organizer clicks **Suggest Matches**, use the loading label **Comparing offers and requests…** and prevent duplicate requests while the request is running.
+1. A gives the kettle to C.
+2. C gives the desk lamp to B.
+3. B gives the mirror to A.
 
-### 5. Complete trade results
+When two options share a participant or item, show a notice that they are alternatives and cannot happen at the same time. When the accepted connections do not form a closed loop, say so explicitly. Do not display a partial chain as a trade.
 
-Make completed cycles the visual highlight of the app. Use a distinct, polished result card with a small **COMPLETE TRADE** label and an explicit **2-person** or **3-person** heading.
+## Component states
 
-Show each transfer as a numbered step with the giver, the exact item, and the recipient. For example:
+| State | Design behavior |
+| --- | --- |
+| Empty | Show **Your swap board starts here**, leave the form available, and explain that matching requires at least two listings. |
+| In use | Keep listing cards, AI suggestions, and exchange results visually distinct. Show what has been reviewed. |
+| Invalid input | Identify the missing field with readable feedback. Preserve the other values already entered. |
+| Loading | Show that the app is comparing the pool, disable the matching button, and keep listings visible. |
+| Request error | Explain that suggestions could not be loaded, keep the pool intact, and let the user retry using **Suggest matches with AI**. |
+| Unreadable or invalid response | Show that the suggestions could not be read reliably. Do not present an invalid suggestion as a match. Leave the matching button available for retry. |
+| Long explanation | Let long text and unbroken words wrap inside the card. Keep both review buttons reachable without horizontal scrolling. |
+| Pool full | Show `25 / 25 listings`, disable **Add listing**, and explain that a listing must be removed before another can be added. Editing existing listings remains available. |
 
-1. **A gives** the kettle **to C**.
-2. **C gives** the desk lamp **to B**.
-3. **B gives** the mirror **to A**.
+## Responsive design and accessibility
 
-On wider screens, a circular or triangular path may reinforce the cycle, but every transfer must also be written out in text. On phones, show the same steps as a vertical sequence. Never require a person to follow arrows alone to understand the exchange.
+- On wider screens, place the pool and results beside the entry form. On narrow screens, stack the main sections and the two sides of each listing card.
+- Keep labels legible, controls comfortably tappable, and exchange steps readable without scrolling sideways.
+- Use semantic headings, labeled fields, native buttons, and numbered lists. Make controls usable with a keyboard and keep focus visible.
+- Announce loading and feedback through status messages. Use words as well as color to distinguish review outcomes.
+- Render listing content and AI explanations as text rather than HTML.
 
-If two trades share a participant or item, show them under **Alternative trades** and explain that they cannot both happen at the same time.
+## Design success criteria
 
-### 6. Empty and no-trade messages
+A first-time organizer can add a listing, distinguish an offer from a request, and understand the difference between a suggestion and an accepted match. They can read a complete trade and explain who gives each item to whom. They can also use the main workflow on a phone, recover from an error, and understand what will be removed before clearing the pool.
 
-For a new pool, use an inviting but direct empty state:
+## Design changes and scope
 
-**Start with two listings**  
-Add what each person is offering and looking for. The app needs at least two participants before it can suggest a possible exchange.
+The original design supported 10 listings and proposed a **Find Trades** action. The pool later expanded to 25, as recorded in `PRD.md`, and the live interface now updates exchanges automatically as review decisions change. Individual exchange circles remain limited to two or three people.
 
-When there are listings but no accepted cycle, say:
-
-**No complete trade found yet**  
-The accepted matches do not form a closed exchange. Review suggestions or update a listing and try again.
-
-Do not present an incomplete chain as a trade.
-
-### 7. Controls and saved pool
-
-Keep **Suggest Matches**, **Find Trades**, and **Clear Pool** visually distinct. Explain why an action is unavailable rather than leaving the user to guess.
-
-Make **Clear Pool** a quieter, clearly labeled action with a confirmation step. Keep the save location clear in a small note: the pool is saved in this browser and is not shared with another device.
-
-## Component States
-
-### Empty
-
-Show the empty message, the participant form, and clear guidance. Explain that at least two participants are needed to request matches.
-
-### In use
-
-Show listing cards, match suggestions and their review states, and complete trade results when found. Keep each section visually separate.
-
-### Invalid input
-
-Show a concise message beside the field that needs attention. Preserve other typed values. Use an accessible error treatment with both text and color.
-
-### Loading
-
-Show **Comparing offers and requests…** near the match section. Keep listings visible and prevent duplicate requests.
-
-### Error
-
-Show a calm, specific message that suggestions could not be loaded. Keep the pool and review decisions intact and provide **Retry**.
-
-### Invalid or incomplete AI response
-
-Explain that the suggestions could not be read reliably. Do not create accepted matches. Provide a retry action.
-
-### Long explanation
-
-Allow text to wrap naturally. Keep review controls visible and prevent the explanation from causing horizontal scrolling or pushing important actions off-screen on a phone.
-
-### Participant limit
-
-When the pool contains ten listings, show **Swap pool full: 10 of 10 listings** and explain that a listing must be removed before another is added.
-
-## Responsive Design
-
-Design for a phone first, then expand for larger screens.
-
-On narrow screens:
-
-- Stack sections and participant card sides vertically.
-- Keep form fields and primary actions comfortably tappable.
-- Wrap trade steps without horizontal scrolling.
-- Keep participant labels and item descriptions readable.
-- Ensure buttons do not overlap or disappear.
-- Keep error, loading, and review labels visible.
-
-On wide screens, use a centered content width and a balanced two-column layout only where it helps compare listings. Keep complete trade results wide enough to show every transfer clearly.
-
-## Accessibility
-
-- Use semantic headings, forms, labels, buttons, and lists.
-- Give each input a visible label.
-- Make every action usable by keyboard.
-- Show a clear focus indicator.
-- Pair color-coded review states with text labels.
-- Announce loading and error messages accessibly.
-- Keep text contrast readable.
-- Display user-entered text and AI output as text; do not inject them as HTML.
-
-## Design Success Criteria
-
-The design succeeds when a first-time organizer can:
-
-1. Add a participant and understand the difference between an offer and a request.
-2. Review an AI suggestion without mistaking it for an approved connection.
-3. Accept connections and find a complete trade.
-4. Explain who gives and receives each item by reading the result card.
-5. Use the main workflow on a phone without horizontal scrolling or hidden controls.
-
-## Scope
-
-This design covers the first version in `PROPOSAL.md` and `PRD.md`: one organizer, up to ten participant listings, AI-assisted compatibility suggestions, manual review, and JavaScript-calculated two-person and three-person trade cycles.
-
-Shared accounts, messaging, photos, payments, shipping, ratings, and longer trade cycles remain outside the first version.
+Shared accounts, cross-device syncing, messaging, photos, payments, shipping, ratings, and longer trade cycles are outside the current design.
