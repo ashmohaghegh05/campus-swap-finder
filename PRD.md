@@ -1,263 +1,115 @@
 # Product Requirements — The Third Trade
 
-## Product Summary
+## Product summary
 
-The Third Trade is a campus item-swap planner for a student organizer. It helps the organizer compare participants’ offers and requests, review possible item matches, and find complete two-person or three-person trades.
+The Third Trade is a campus item-swap planner for **Ash Mohaghegh**, a Babson student organizing swaps for a small group. It helps me compare what people have with what they want and understand exactly who would give and receive each item.
 
-The name refers to the third person who can make an exchange possible. The tool supports up to ten people in the swap pool; it does not limit the pool to three participants.
+The app supports **up to 25 listings** in one browser. The name refers to the third person who can make a trade possible when a direct swap won’t work. An individual exchange involves **two or three people**, even when the pool is larger.
 
-## User and Need
+## User flow
 
-The primary user is me, Ash Mohaghegh, as a Babson student organizing a small group’s item swaps.
+1. Add a participant’s display name or label, one item they offer, and one item they want. Add optional offer details and any requirements for the requested item.
+2. Once at least two listings exist, select **Suggest matches with AI**. The app compares offers with requests and explains each suggestion.
+3. Review each suggestion. For a **Possible fit**, choose **Accept possible match** or **Not a fit**. For **Needs clarification**, keep it for follow-up or dismiss it. A clarification cannot be used to form a trade.
+4. Read **Possible exchange circles**. The results update automatically when a review decision changes. There is no separate **Find Trades** button.
+5. Edit or remove listings as needed. Changes invalidate previous suggestions and trades, so run a fresh comparison afterward.
+6. Refresh to return to the saved pool in the same browser. To start over, select **Clear Pool** and confirm.
 
-With several offers and requests, I need to see whether people’s items can satisfy one another’s requests and understand exactly what each person would give and receive.
+Accepting a suggestion means the organizer considers the descriptions compatible. It does not mean the participants have agreed to swap.
 
-In the first version, one organizer enters the group’s information in one browser. The app does not provide shared accounts or a campus-wide marketplace.
+## Functional requirements
 
-## User Flow
+### Manage the pool
 
-1. The organizer adds participants, entering a display name or label, one offered item, details about that item, one wanted item, and any requirements for an acceptable match.
-2. The organizer clicks **Suggest Matches** to ask the model to compare offers with requests.
-3. The app displays suggestions with a reason and any missing information. The organizer accepts, rejects, or leaves each suggestion unresolved.
-4. The organizer clicks **Find Trades**. JavaScript searches only accepted connections for complete two-person and three-person trade cycles.
-5. The app displays each trade as a clear list of who gives and receives what. The organizer can edit or remove listings and revisit the saved pool later in the same browser.
+- Allow up to **25 listings**, with one offer and one request per participant.
+- Require a nonblank participant label, offer, and request. Explain which field needs attention, preserve the other entered values, and don’t save an incomplete listing.
+- Disable AI matching when there are fewer than two listings. Prevent a 26th listing from being added without losing existing listings or blocking edits to them.
+- On **Clear Pool**, ask for confirmation first. Cancel must leave the pool unchanged. Confirm must remove the app’s saved listings and reviews, clear suggestions and exchanges, and return to the empty state.
 
-Accepting a match means the organizer considers the descriptions compatible. It does not mean participants have agreed to the exchange.
+### Suggest and review matches
 
-## Features
+- Request suggestions only when the organizer selects **Suggest matches with AI**. Show a loading message and prevent duplicate requests while the comparison runs.
+- Evaluate each direction independently. Compare the giver’s offer with the receiver’s request and requirements. Another listing, the reverse direction, or the absence of a complete trade should not determine whether that pair fits.
+- Recognize equivalent descriptions without requiring identical wording. A **fit** must satisfy the stated requirements. Use **Needs clarification** when a necessary fact is genuinely missing. Exclude an offer that explicitly contradicts a requirement.
+- Ground the explanation in the listings. Don’t invent condition, availability, price, features, or participant agreement.
+- Validate the structured response. Do not display a match with an unknown listing ID or a self-match. An unreadable or incomplete reply must not create a trade.
+- If the request fails, keep the listings, explain the problem, and let the organizer retry using the matching button.
 
-### 1. Manage a swap pool
+### Calculate complete exchanges
 
-- Add, edit, and remove up to ten participant listings.
-- Each listing includes a name or label, one offered item, offered-item details, one wanted item, and requirements.
-- Validate required fields. If a listing is invalid, show which field needs attention, preserve other entered information, and do not save the incomplete listing.
+- Use JavaScript to find closed loops of two or three distinct participants from accepted **Possible fit** connections only.
+- In a complete exchange, each participant gives their offered item once and receives an item that satisfies their request. Show each transfer as “giver gives item to receiver.”
+- Show each cycle once, even if it could be displayed starting from multiple participants.
+- If two exchanges share a participant or item, show them as alternatives and explain why they cannot both happen.
+- An open chain is not a trade. Show a clear message when the accepted connections do not form a complete exchange.
 
-### 2. Request AI-assisted match suggestions
+### Save and restore the pool
 
-- Send a request only when the organizer clicks **Suggest Matches**.
-- Send internal participant IDs, item descriptions, and relevant requirements to the project’s server function.
-- Keep participant display names in the browser.
-- Ask the model to return structured suggestions identifying the offering participant, requesting participant, apparent compatibility or need for clarification, a short reason, and any unresolved requirement.
-- Validate the model response before displaying suggestions that can be reviewed.
-- Reject malformed responses, unknown participant IDs, and suggestions where a participant is matched with their own item.
+- Store listings and review decisions in `localStorage` on the current browser. Recalculate exchanges when the saved pool is restored.
+- On add, edit, or removal, invalidate outdated suggestions and trades without deleting unrelated listings.
+- A response started before the pool was changed or cleared must not bring back old suggestions or trades.
 
-### 3. Review suggestions
+## Data and API
 
-- Let the organizer accept, reject, or leave each suggested connection unresolved.
-- Use only accepted connections when searching for trades.
-- Explain that an accepted connection is the organizer’s review decision, not confirmation from the participants.
+Each listing contains a unique internal ID, a display name or label, an offered item, optional offer details, a wanted item, and optional requirements. The app also saves the organizer’s review decisions.
 
-### 4. Find complete trades
+Display names stay in the browser. The browser sends listing IDs, item descriptions, and requirements to `/api/suggest-matches`. The Vercel function sends the item information and anonymous pair references to the OpenRouter model. For up to 30 candidate pairs, it sends explicit offer–request comparisons. For larger sets, it sends a compact list of listings and allowed pair references.
 
-- Use JavaScript to find complete two-person and three-person cycles among accepted connections.
-- A valid trade has distinct participants, gives each person’s offered item once, and returns to the starting person with an item that satisfies their request.
-- Avoid showing the same cycle repeatedly because its starting participant changed.
-- Show overlapping trades as alternatives and explain that a shared participant or item cannot be used in both at once.
-- Do not display an open chain as a complete trade.
+`OPENROUTER_API_KEY` is read from the Vercel environment and must not appear in browser code or the repository. Every `fetch` must be inside `try/catch` and check `response.ok`. The app does not use a shared database or visitor accounts.
 
-### 5. Save and restore the pool
+## Acceptance tests
 
-- Store participant listings and review decisions in JavaScript arrays and objects.
-- Save them in `localStorage` so the organizer can refresh and continue in the same browser.
-- Recalculate trade results from the saved listings and accepted connections.
-- When a listing changes, invalidate affected review decisions and old trade results.
-- When a listing is removed, remove its affected connections and results while preserving unrelated listings.
+These are expected behaviors. Keep dated results, including failures and simulations, in [the README test log](README.md#tests).
 
-## Data and Storage
+| State or behavior | Test | Expected result |
+| --- | --- | --- |
+| Empty pool | Open the live app in a fresh private window. | The form is available, the pool is empty, and matching is disabled with a message explaining the two-listing minimum. |
+| Invalid fields | Try a blank or whitespace-only label, offer, and request in turn. | The app identifies the missing field, preserves the other entries, and does not save the listing. |
+| Minimum and maximum | Try matching at zero and one listing. Then add up to 25 and attempt to add a 26th. | Matching stays disabled below two. The 25th listing saves, the 26th is blocked, and the existing pool stays intact. |
+| Loading | Slow the connection and request suggestions. | A comparison message appears, the listings remain visible, and the match button is disabled while the request runs. |
+| Direct exchange | Add two people who want each other’s offers and accept both directions. | One two-person exchange appears. |
+| Three-person exchange | Use the kettle, mirror, and desk-lamp example. Accept the three compatible connections. Repeat with an unrelated fourth listing. | One correct three-person exchange appears once. The fourth listing stays out of it. |
+| Open chain | Accept two directions of a three-person exchange without accepting the closing connection. | The app says there is no complete trade. |
+| Overlapping alternatives | Create two possible trades that use the same offered item. Undo one accepted connection. | The app presents the trades as alternatives. Undo removes only the trade that depends on that connection. |
+| Edit and remove | Edit a request or remove a participant from a displayed exchange. | Old suggestions and trades disappear. Unrelated listings remain. |
+| Outdated response | Edit a listing or clear the pool while matching is still running. | A response for the old pool cannot restore old suggestions or trades. |
+| Offline and retry | Set the browser offline after opening the app, request suggestions, then go back online and retry. | The app shows an error, keeps the listings, and can request suggestions again. |
+| Server key unavailable | Use an isolated test deployment with an unavailable key or a simulated upstream failure. | The app shows a service error and preserves the pool. Do not disable the live app’s key to run this test. |
+| Unreadable, truncated, or invalid reply | Simulate malformed JSON, a truncated model reply, or a suggestion with an unknown ID at the appropriate layer. | The invalid reply or suggestion is rejected without creating a trade. The pool remains available for retry. A browser simulation does not verify server-side truncation handling. |
+| Long explanation | Simulate a long suggestion on the deployed page at phone width. | The text wraps without sideways scrolling, and both review buttons remain usable. |
+| Refresh and Clear Pool | Refresh with a saved pool and accepted matches. Then test **Cancel** and **Confirm** in Clear Pool and refresh again. | Saved state returns after the first refresh. Cancel changes nothing. Confirm returns to the empty state, which stays empty after refresh. |
+| Phone and keyboard | Use the main workflow on a phone and review a suggestion using the keyboard. | Labels are readable, buttons are reachable, and keyboard focus is visible. |
 
-Each participant listing contains:
+## AI evaluation examples
 
-- A unique internal ID
-- A display name or label
-- One offered item
-- Offered-item details
-- One wanted item
-- Requirements for an acceptable match
+Recheck these after changes to the model instructions or matching API. Evaluate the quality of the suggestions separately from whether JavaScript can form a trade.
 
-The app also stores the organizer’s review decisions for suggested connections.
+| Input | Expected output |
+| --- | --- |
+| **Adjustable LED desk lamp** → **Table light for studying** | Possible fit when no stated requirement conflicts. Adding unrelated listings should not remove the match. |
+| **Wired-only headphones** → **Bluetooth headphones** with wireless required | No suggestion for that pairing. |
+| **Over-ear headphones with no active noise cancellation** → **Headphones requiring active noise cancellation** | No suggestion. If the offer simply doesn’t say whether the feature is present, ask for clarification. |
+| **Storage box with unstated height** → **Box no taller than 15 cm** | Ask for the height. Exclude an offer that explicitly says the box is 20 cm tall. |
+| **Waterproof raincoat**, **non-waterproof windbreaker**, and **jacket with unknown waterproofing** → **Jacket that must be waterproof** | Show the raincoat as a possible fit, exclude the windbreaker, and ask about the jacket with missing information. |
+| **Desk mirror** → **Electric kettle** | No suggestion for that pairing. |
 
-Listings and review decisions are saved in `localStorage` for the current browser and website. The pool is not shared with other devices. Clearing the website’s stored data removes the saved pool.
+## Decision history
 
-When the organizer requests suggestions, the app sends the model internal participant IDs, offered-item descriptions, wanted-item descriptions, and relevant requirements. Participant display names remain in the browser.
+### Original scope and capacity change
 
-## AI Behavior and API Safety
+The initial proposal and implementation supported **10 listings**. On November 30, the interface and API limits were expanded to **25** to accommodate larger student groups. The December 1 PRD update documented the change and moved the boundary test to the 26th listing. Each listing still has one offer and one request. Trade circles are still limited to two or three people. [Capacity change in the PRD (`b1cd150`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/b1cd1505d5c8b688096ee7d4f1871287881a05a8)
 
-The AI compares descriptions and proposes possible connections. It does not decide that a complete trade exists; JavaScript calculates complete cycles using only accepted connections.
+### December 1 — Reject explicit conflicts
 
-The model instructions must tell the model to:
+In Yota Fukui’s user test, the model labeled headphones without active noise cancellation as **Needs clarification** even though the receiver required that feature. I changed the matching rule to exclude a known conflict and reserve follow-up questions for genuinely missing facts. [Matching fix (`0041864`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/00418641d407de19736c87757e3b688b5d28a9)
 
-- Compare only the supplied offers, requests, requirements, and participant IDs.
-- Treat explicit requirements as constraints.
-- Explain a possible match using details from the supplied descriptions.
-- Identify missing information instead of assuming it.
-- Avoid inventing item condition, availability, price, or participant agreement.
-- Return suggestions for the organizer to review.
+### December 2 — Protect the saved pool and improve AI comparisons
 
-The app calls OpenRouter through a server function in the repository’s `api/` folder, deployed on Vercel. `OPENROUTER_API_KEY` must be stored in Vercel’s environment variables. It must not appear in browser code or in the repository.
+- Added the confirmed **Clear Pool** action and protection against older requests restoring invalid results after the pool changes. [Interface update (`1ef233c`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/1ef233c50720a2ffb4dcb4a24973edc6441be78c)
+- The model found the desk lamp–table light match with two listings but missed it when two unrelated listings were added. I revised the instructions to judge each direction independently and put each offer and request side by side for small candidate sets. I kept the compatibility decision with the model rather than hard-coding a lamp match. The live retest returned the lamp match and excluded the wired-only headphones. [API revision (`8dd9d57`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/8dd9d57b6d331f8d39e0e151da28409811baf159)
 
-Every `fetch` call must be inside `try/catch` and check `response.ok`. If a request fails, the app must keep the organizer’s existing listings and show an error with a way to retry.
+## Later list
 
-## Application States and Tests
-
-### Empty
-
-**Test:** Open the live app in a fresh private window.
-
-**Expected:** An empty participant list and a clear instruction to add at least two people before requesting matches. No old results appear.
-
-### Invalid listing
-
-**Test:** Submit a listing with a blank or whitespace-only participant label, offer, or request.
-
-**Expected:** An inline message identifies the missing field. Other entered information remains, and no incomplete listing is saved.
-
-### Invalid action or limit
-
-**Test:** Request matches with fewer than two participants, then try to add an eleventh participant.
-
-**Expected:** The app explains the applicable requirement or limit. The existing pool remains intact.
-
-### Loading
-
-**Test:** Slow the connection in DevTools and click **Suggest Matches**.
-
-**Expected:** A visible “Comparing offers and requests…” message appears. The button prevents duplicate requests, and the listings remain visible.
-
-### In use
-
-**Test:** Enter the three-person kettle, mirror, and desk-lamp example. Review its three compatible connections and click **Find Trades**.
-
-**Expected:** One complete three-person exchange appears, with the correct item and recipient for every step.
-
-### No complete trade
-
-**Test:** Accept an open chain such as A gives to B and B gives to C, with no accepted connection that completes the cycle.
-
-**Expected:** The app says that no complete trade was found among the accepted matches. It does not call the open chain a trade.
-
-### Request error
-
-**Test:** Save listings, switch the browser to Offline, and request suggestions.
-
-**Expected:** The app explains that the request could not finish, preserves the listings, and offers a retry action. After restoring the connection, retrying can complete.
-
-### Missing, rejected, or out-of-credit server key
-
-**Test:** Use a deployment where the server key is missing, rejected, or unavailable.
-
-**Expected:** The app shows a service-unavailable error and preserves the organizer’s work.
-
-### Long AI explanation
-
-**Test:** Pass a deliberately long explanation through the response-handling path used by the live page.
-
-**Expected:** The explanation remains readable, does not cover review controls, and does not cause horizontal scrolling on a phone.
-
-### Invalid or incomplete AI response
-
-**Test:** Pass a truncated response, malformed structured data, or a suggestion containing an unknown participant ID through the response-handling path.
-
-**Expected:** The app does not treat the response as an accepted match. It explains that the suggestions could not be read reliably and offers a retry.
-
-## Trade Logic and Saved-Data Tests
-
-### Direct two-person trade
-
-**Test:** Enter two people who want each other’s offered items and accept both connections.
-
-**Expected:** One two-person trade appears without an unnecessary third participant.
-
-### Three-person trade
-
-**Test:** Use the kettle, mirror, and desk-lamp example where no two-person swap works.
-
-**Expected:** One correct three-person cycle appears.
-
-### Duplicate prevention
-
-**Test:** Use a three-person cycle that can be described starting from any of its three participants.
-
-**Expected:** The cycle appears once.
-
-### More than three participants
-
-**Test:** Add a fourth participant whose request cannot be fulfilled while the original three-person cycle remains valid.
-
-**Expected:** The original cycle still appears. The fourth participant is not forced into it.
-
-### Overlapping alternatives
-
-**Test:** Create two possible trades that share one participant.
-
-**Expected:** Both appear as alternatives, with a clear explanation that the shared participant cannot be used in both exchanges at once.
-
-### Changed listing
-
-**Test:** Edit an offer or requirement used in a displayed trade.
-
-**Expected:** Affected connections require review again, and the outdated trade disappears.
-
-### Deleted listing
-
-**Test:** Remove a participant who is part of a displayed trade.
-
-**Expected:** The participant and affected connections and results disappear. Unrelated listings remain.
-
-### Older AI response
-
-**Test:** Change a listing while a model request is still running.
-
-**Expected:** The older response cannot restore outdated suggestions or results. The organizer is told to compare the updated pool.
-
-### Refresh
-
-**Test:** Save a pool and review decisions, then refresh the same browser tab.
-
-**Expected:** The listings and review decisions return, and trade results are recalculated.
-
-### Clear pool
-
-**Test:** Click **Clear Pool** and confirm.
-
-**Expected:** The saved pool is removed, results disappear, and the empty state returns. Refreshing does not restore the cleared pool.
-
-### Phone and keyboard use
-
-**Test:** Complete the main workflow on a narrow screen and using the keyboard.
-
-**Expected:** Labels remain readable, controls remain reachable, keyboard focus is visible, and the page does not scroll horizontally.
-
-## AI Evaluation Examples
-
-Rerun these examples whenever the model instructions change. Evaluate model suggestions separately from the JavaScript trade-cycle logic.
-
-| Input | A good response should |
-|---|---|
-| Offer: “Adjustable LED desk lamp.” Request: “A table light for studying.” | Suggest a possible match with a reason grounded in the descriptions and mention any relevant unstated requirement. |
-| Offer: “Wired headphones only.” Request: “Bluetooth headphones; wireless is required.” | Avoid calling this compatible because the explicit requirement conflicts with the offer. |
-| Offer: “Storage box.” Request: “A box that fits under a bed with 15 cm clearance.” | Ask for the box’s height or other clarification; do not assume it fits. |
-| Offer: “Desk mirror.” Request: “Electric kettle.” | Avoid claiming compatibility. |
-| Several listings with assigned IDs | Use only supplied IDs, never match a participant with themselves, and never invent an item to complete a trade. |
-
-Long, malformed, and incomplete responses may use labeled test fixtures. Document the fixture method in the README and keep those tests separate from tests of the live model connection.
-
-## Success Criteria
-
-The first version succeeds when an organizer can enter a pool of up to ten participants, review grounded AI-assisted match suggestions, accept or reject connections, and see accurate two-person or three-person trades calculated from accepted connections.
-
-The organizer must be able to understand who gives and receives each item, return to the pool in the same browser, and see clear messages when input or an API request fails.
-
-## Scope Change — December 1, 2026
-
-I increased the swap pool capacity from 10 to 25
-participants to accommodate larger student groups.
-
-Each participant still has one offered item and one
-requested item. Individual exchange cycles remain
-limited to two or three participants.
-
-The capacity test now checks that a 26th listing
-cannot be added.
-
-This change does not introduce shared accounts,
-a database, or longer exchange cycles.
+- Shared accounts so participants can enter and manage their own listings.
+- Cross-device syncing so an organizer can continue on another device.
+- Exchange circles with four or more participants.
