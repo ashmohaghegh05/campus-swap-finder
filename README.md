@@ -2,100 +2,93 @@
 
 **OIM3690 Final Project · Babson College · Ash Mohaghegh**
 
-[Live app](https://campus-swap-finder.vercel.app/) · [GitHub repository](https://github.com/ashmohaghegh05/campus-swap-finder)
+[Open the live app](https://campus-swap-finder.vercel.app/) · [GitHub repository](https://github.com/ashmohaghegh05/campus-swap-finder)
 
 ## What it does and who it is for
 
-I built The Third Trade for myself, **Ash Mohaghegh**, as a Babson student organizing item swaps for a small group. Someone may have the desk lamp I want without wanting the mini fridge I can offer. A third person can make the exchange work if they want the fridge and have something the lamp owner wants.
+I built The Third Trade for myself, **Ash Mohaghegh**, as a Babson student organizing item swaps for a small group. Someone might have the desk lamp I want without wanting the mini fridge I can offer. A third person can make the exchange work if they want my fridge and have something the lamp owner wants.
 
-The app uses AI to suggest which offered items might meet other participants’ requests. The organizer reviews those suggestions, and JavaScript turns accepted connections into complete two- or three-person exchanges. Each result shows who gives which item to whom.
+The app uses AI to suggest which offers might satisfy other participants’ requests. The organizer reviews those suggestions, and JavaScript uses the accepted connections to find complete two- or three-person exchanges. Each result shows who gives which item to whom.
 
 The app is designed for one organizer using one browser. It does not contact participants, record their agreement, or share listings across devices.
 
 ## How to use it
 
-1. Open the [live app](https://campus-swap-finder.vercel.app/). You do not need an account or an API key.
-2. Enter a participant’s name or label, the item they offer, and the item they want. Add optional descriptions and any requirements that matter, such as a size limit or active noise cancellation.
+1. Open the [live app](https://campus-swap-finder.vercel.app/). No account or API key is required from visitors.
+2. Enter a participant’s name or label, what they offer, and what they want. Add details and any must-have requirements, such as a size limit or active noise cancellation.
 3. Select **Add listing**. Add at least two listings before requesting suggestions. The pool supports up to 25 listings.
-4. Select **Suggest matches with AI**. Review each **Possible fit** and choose **Accept possible match** or **Not a fit**. A **Needs clarification** suggestion can be kept for follow-up or dismissed, but it cannot be used in a trade.
-5. Look at **Possible exchange circles**. The section updates automatically as you accept or undo matches. If two options use the same item, choose one before arranging the swap.
-6. Use **Edit** or **Remove** to update the pool. Changing a listing clears previous suggestions and exchange results, so request fresh suggestions afterward. Refreshing without changing the pool restores the saved listings and review decisions in the same browser.
+4. Select **Suggest matches with AI**. For a **Possible fit**, choose **Accept possible match** or **Not a fit**. A **Needs clarification** card can be kept for follow-up or dismissed. It cannot be used in a trade.
+5. Check **Possible exchange circles**. Results update automatically as you accept or undo matches. If two options share a participant’s item, treat them as alternatives.
+6. Use **Edit** or **Remove** to change the pool. Changes invalidate the old suggestions and circles. Request fresh suggestions afterward. Without changes, refreshing restores the saved listings and review decisions.
+7. Select **Clear Pool** and confirm to remove all listings and reviews saved by this app in the current browser.
 
 ## How it is built
 
 | Technology | Role |
 | --- | --- |
-| HTML and CSS | Structure the form, listing cards, review controls, and exchange results, with a responsive layout for narrower screens. |
-| Vanilla JavaScript | Validates input, manages review decisions, and finds complete exchange circles from accepted connections. |
-| Browser `localStorage` | Saves listings and review decisions in the organizer’s browser. There is no shared database or login. |
-| Vercel | Hosts the public page and the `/api/suggest-matches` serverless function. |
+| HTML and CSS | Structure the form, listings, review controls, and exchange results. Adapt the layout for narrow screens. |
+| Vanilla JavaScript | Validates listings, manages review decisions, and finds complete two- and three-person exchange circles. |
+| Browser `localStorage` | Saves the pool and review decisions on the current browser, without a shared database. |
+| Vercel | Hosts the public app and the `/api/suggest-matches` serverless function. |
 | OpenRouter API | Runs the matching model, configured as `deepseek/deepseek-v4.1-flash-1017`. |
 
-The project does not use a third-party framework or package library, so there are no package versions to pin. The browser and server each wrap their `fetch` call in `try/catch` and check `response.ok`. The server reads `OPENROUTER_API_KEY` from its environment. The browser calls the Vercel function, which sends item descriptions, requirements, and listing indexes to the model without sending participant names.
+There are no third-party framework or package versions to pin. Both `fetch` calls use `try/catch` and check `response.ok`. The Vercel function reads `OPENROUTER_API_KEY` from its server environment. Participant names stay in the browser.
 
-The model’s instructions are specific to a campus swap organizer. For each possible direction, it compares one person’s offer with another person’s request and distinguishes a fit, an explicit mismatch, and a case where a required detail is missing. JavaScript then checks whether the organizer’s accepted connections form a closed loop. A plausible suggestion on its own is not a completed trade.
+The AI compares one person’s offer with another person’s request in a specific direction. When the number of candidate pairs is small enough, the API puts the relevant offer, request, and requirements together for each comparison. The model decides whether the descriptions are compatible, whether a required detail is missing, or whether they conflict. JavaScript then checks if the connections the organizer accepted form a closed loop.
 
 ## What I learned
 
-- **A similar item is not always a suitable item.** An offer can match the requested category but still fail a must-have requirement. It matters whether the listing is silent about a feature or explicitly says the item does not have it.
-- **AI and JavaScript work best here when they have separate jobs.** The model interprets descriptions written in different ways. JavaScript enforces the rule that everyone in a trade must give and receive through an accepted connection.
-- **No result is still a result.** When no accepted connections form a trade, a visible message explains why nothing appeared and tells the organizer what to do next.
+- **A similar item isn’t always a suitable item.** Headphones can be the right category and still fail a must-have requirement. An explicitly absent feature rules out a match. An unstated feature calls for a question.
+- **How I present the data affects what the AI finds.** A desk lamp matched a request for a table light in a two-listing test, but the same match disappeared when I added two unrelated listings. Giving the model each offer and request side by side fixed the observed case without hard-coding a lamp match.
+- **A match is not a trade.** AI can interpret descriptions, but JavaScript should enforce the exchange rules. An open chain can contain valid matches and still not form a complete exchange.
 
 ## Tests
 
-The [proposal](PROPOSAL.md#what-i-do-not-know-yet) records eight early checks on the isolated exchange logic. Those covered direct and three-person swaps, open chains, self-matches, repeated cycle rotations, repeated or unknown connections, removal of a connection, and overlapping trade options. They were logic checks, separate from testing the deployed app.
+The [proposal](PROPOSAL.md#what-i-do-not-know-yet) records eight early checks of the isolated exchange logic. The results below distinguish those checks from tests of the deployed app and from replies deliberately simulated in the browser.
 
-### Live tests — December 1, 2026
+### Earlier live regression — December 1, 2026
 
-The initial eight-listing user test returned seven suggestions, including one that should have been excluded. That failure and the resulting code change are documented under [User test](#user-test).
-
-The regression checks below were run on the [public Vercel site](https://campus-swap-finder.vercel.app/) with a fresh browser pool after [the matching fix in `0041864`](https://github.com/ashmohaghegh05/campus-swap-finder/commit/00418641d407de19736c87757e3d3b688b5d28a9). The eight-listing retest used test labels and simplified descriptions while preserving the explicit noise-cancellation conflict.
+These checks ran on the public Vercel app after the active noise-cancellation fix in [`0041864`](https://github.com/ashmohaghegh05/campus-swap-finder/commit/00418641d407de19736c87757e3b688b5d28a9). They are historical results, not claimed as a full rerun after the later API revision.
 
 | Test | Observed result |
 | --- | --- |
-| Empty state and minimum pool size | The site opened without signing in. The empty pool and form were visible, and matching was disabled with zero or one listing. |
-| Required fields | Submitting a whitespace-only name, offer, or request produced a message identifying the missing field. The app did not save an incomplete listing. |
-| Loading and repeated clicks | The comparison message appeared, all four listings in the test pool remained visible, and the match button was disabled while the request ran. The number of network requests was not measured separately. |
-| Open chain and no complete trade | In the kettle, mirror, lamp, and notebook test, the model returned the mirror and lamp connections but omitted the compatible kettle connection. Accepting both returned suggestions displayed the no-complete-trade message instead of treating the open chain as a swap. This run did not pass the full kettle–mirror–lamp matching example. |
-| Eight listings and compatibility | The app returned six possible fits: A → E, B → A, C → D, D → C, E → B, and E → F. It excluded H → G because the headphones explicitly lacked features the request required. |
-| Three-person trade and duplicate cycles | Accepting the compatible matches produced A → E → B → A once. E → F was a valid one-way connection but did not become a separate trade. |
-| Direct two-person trade | The app showed C ↔ D as one exchange without adding a third person. |
-| Accepted matches only | Undoing E → B removed the three-person circle without removing the two-person trade. Reaccepting E → B restored the three-person circle. |
-| Refresh and saved review | Refreshing restored the listings, review decisions, and both complete exchange circles. |
-| Editing a listing | Editing a listing cleared the previous suggestions and exchange results. The app invited the organizer to run a fresh comparison. |
+| Empty state and minimum pool size | The site opened without signing in. The empty pool and form were visible, and matching was disabled at zero and one listing. |
+| Required fields | A whitespace-only name, offer, or request produced a message identifying the missing field. No incomplete listing was saved. |
+| Loading | The comparison message appeared, listings stayed visible, and the match button was disabled during the request. Network requests were not counted separately. |
+| Open chain and initial kettle scenario | The model returned two usable connections but missed the kettle connection. Accepting the two returned matches correctly produced no complete trade. The full three-person scenario did not pass on this run. |
+| Eight-listing compatibility regression | Six compatible suggestions appeared. The headphones that explicitly lacked the required noise cancellation were excluded. |
+| Two- and three-person cycles | One direct swap and one three-person circle appeared. The three-person circle wasn’t duplicated, and a one-way match outside it didn’t become a trade. |
+| Undo and saved reviews | Undoing a required connection removed its circle without affecting the other trade. Reaccepting the connection restored the circle. Refreshing restored listings, reviews, and both trades. |
+| Editing a listing | Editing cleared the previous suggestions and exchange results and prompted a fresh comparison. |
 
-### Eight-listing regression data
+### Follow-up live tests — December 2–3, 2026
 
-An arrow in the test results points from the person giving the item to the person receiving it.
-
-| Label | Offers | Wants |
-| --- | --- | --- |
-| A | Mini fridge | Desk lamp |
-| B | Desk lamp | Dorm fan |
-| C | Intro economics textbook bundle | TI-84 calculator |
-| D | TI-84 graphing calculator | Intro economics textbook bundle |
-| E | Dorm fan | Mini fridge |
-| F | Floor mirror | Dorm fan |
-| G | Unopened notebook set | Over-ear headphones with active noise cancellation |
-| H | Over-ear headphones explicitly without active noise cancellation | Portable whiteboard |
-
-The three-person trade gave the mini fridge to E, the dorm fan to B, and the desk lamp to A. The two-person trade exchanged C’s economics textbooks for D’s TI-84.
-
-### Remaining proposal checks
-
-These checks are listed separately because they were not recorded as passing on the latest live build.
-
-| Check | Status |
+| Test | Observed result |
 | --- | --- |
-| 25-listing boundary | The app is configured for 25 listings. Eight were tested together, but filling slot 25 and attempting slot 26 were not recorded. |
-| Offline error and recovery | Not rerun on the live build. The regular matching button is used to try again. There is no separate **Retry** button. |
-| Long, truncated, or malformed AI responses and unknown IDs | Not exercised with controlled responses on the live build. |
-| Other AI matching examples | The full proposal set still needs a dated live retest, including equivalent wording, wired versus required Bluetooth, and a storage box with missing dimensions. |
-| Overlapping complete trades | Checked in the isolated logic tests. Two complete trades sharing a participant were not verified on the latest live build. |
-| Deleting a listing | The code clears old match results on removal. A live deletion test was not recorded in this run. |
-| Editing while an AI request is in progress | Not verified live. The current code clears results on edit but does not check whether a returning response was generated for an older version of the pool. |
-| Clear Pool | The current interface does not have a dedicated **Clear Pool** control. Listings can be removed individually. |
-| Phone and keyboard | The layout has responsive breakpoints, but a complete phone and keyboard walkthrough was not recorded in this run. |
+| Clear Pool | Confirming Clear Pool removed the listings and reset the count to `0 / 25`. The pool also cleared when the action was used during AI matching. |
+| Offline recovery | Requesting matches offline showed an error without removing either listing. After reconnecting, retrying worked. |
+| Pool capacity and persistence | The 25th listing saved, **Add listing** was disabled at `25 / 25`, and all 25 listings remained after refresh. |
+| Phone and keyboard | The main workflow was checked on a phone and with keyboard navigation. The controls were reachable and keyboard focus was visible. |
+| Editing while AI matching was running | Changing Maya’s request from mirror to bookshelf invalidated the old comparison. A fresh comparison did not show the outdated exchange. |
+| Three-person kettle rerun | The kettle, mirror, and desk-lamp connections formed one complete three-person exchange. The unrelated notebook listing stayed out of the circle. |
+| Deleting a listing | Removing Leo removed the old exchange. The other listings stayed, and the deleted listing did not return after refresh. |
+| Overlapping trades | Two trades that shared Maya’s lamp appeared as alternatives. Undoing one connection removed only the option that depended on it. |
+| Missing detail versus explicit conflict | A storage box with no stated height was marked **Needs clarification**. A 20 cm box was excluded because the request required a box no taller than 15 cm. |
+| Lamp and headphones, before the API revision | **Failed in the four-listing pool.** The API returned no suggestions even though a desk lamp matched the request for a table light. With only those two listings, the lamp match appeared. |
+| Lamp and headphones, after the API revision | **Passed on the live API.** The same four listings returned exactly one match, Leo’s lamp → Maya. Omar’s wired-only headphones were not suggested for Nina’s request, which required wireless. [API revision (`8dd9d57`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/8dd9d57b6d331f8d39e0e151da28409811baf159) |
+| Rain-jacket compatibility | A waterproof raincoat was a **Possible fit** for a jacket for heavy rain. A jacket with unstated waterproofing prompted a follow-up question. The explicitly non-waterproof windbreaker was excluded. |
+
+### Simulated API responses — December 3, 2026
+
+These checks ran on the deployed page. I used the browser Console to temporarily replace one matching response at a time. The override restored normal requests automatically and did not change the deployment or call the model for the simulated response.
+
+| Test | Recorded result |
+| --- | --- |
+| Unreadable JSON and retry | Test completed using a deliberately broken JSON response, followed by a retry through the real API. A detailed pass or fail result was not recorded. |
+| Unknown listing ID | **Passed.** The page rejected the suggestion, displayed an error with a way to retry, and kept both listings. No match card was created from the invalid ID. |
+| Long explanation | **Passed.** The explanation and a long unbroken string wrapped inside the card on desktop and in a phone-sized view. There was no sideways scrolling in the phone-sized view, and both review buttons remained usable. |
+
+The unreadable-response test checks the browser’s handling of a bad API reply. It does not independently verify how the server handles a truncated model reply or an unavailable API key.
 
 ## User test
 
@@ -103,24 +96,26 @@ These checks are listed separately because they were not recorded as passing on 
 **Date** — December 1, 2026  
 **Tested on** — [The live Vercel app](https://campus-swap-finder.vercel.app/)
 
-Yota tried the eight-listing campus swap scenario and reviewed the AI’s suggestions. The app returned seven cards. One card suggested following up on Taylor’s over-ear headphones for Chris, even though Taylor’s listing explicitly said they had **no active noise cancellation** and Chris’s request explicitly required it.
+Yota tried the eight-listing swap scenario and reviewed the AI suggestions. The app returned seven cards. One of them suggested following up on Taylor’s over-ear headphones for Chris. Taylor’s listing explicitly said the headphones **did not have active noise cancellation**, and Chris’s request explicitly required it.
 
-The card was labeled **Needs clarification**, so it could not become part of an exchange. The issue Yota encountered was that the app still presented it as something worth investigating. There was nothing to clarify. The two listings already ruled out the match.
+The card was labeled **Needs clarification**. It couldn’t form part of a trade, but it still gave Yota a follow-up to consider when the listings already ruled out the match.
 
-I changed the matching logic so a known conflict is excluded instead of being shown as a follow-up. The live retest returned six compatible suggestions, left out the incompatible headphones, and still produced the expected two-person and three-person exchanges. [Change made after the user test (`0041864`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/00418641d407de19736c87757e3d3b688b5d28a9)
+I changed the matching logic to exclude offers that explicitly contradict a requirement. The live retest returned six compatible suggestions, excluded the headphones, and still produced both expected trades. [Change made after the user test (`0041864`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/00418641d407de19736c87757e3b688b5d28a9)
 
 ## AI output I did not accept as-is
 
-**What the AI gave me.** It returned Taylor’s headphones as a **Needs clarification** suggestion for Chris. Its own explanation acknowledged that the headphones did not have the required feature.
+**What the AI gave me.** It labeled Taylor’s headphones **Needs clarification** for Chris, even though its own explanation acknowledged the headphones lacked active noise cancellation.
 
-**How I knew it needed changing.** I compared the suggestion with the original offer and request. If an offer does not mention active noise cancellation, it makes sense to ask about it. If the offer says there is none and the request says it is required, the answer is already known. Treating those cases the same makes the organizer review a match that cannot work.
+**How I knew it needed changing.** I compared the offer and the request. If the offer doesn’t mention noise cancellation, it makes sense to ask. If the offer explicitly says there is none and the request says it is required, the answer is already known. There’s nothing to clarify.
 
-**What I changed and how I checked it.** I separated the model’s verdicts into `fit`, `unknown`, and `incompatible`. I also added a server-side check that excludes the pairing when the request requires active noise cancellation and the offer explicitly says it is absent. A genuinely missing detail can still produce a follow-up question. In the live retest, the incompatible suggestion disappeared and all six legitimate connections remained. [Matching fix (`0041864`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/00418641d407de19736c87757e3d3b688b5d28a9)
+**What I changed and how I checked it.** I separated `fit`, `unknown`, and `incompatible` verdicts and added a server-side check to exclude pairs when active noise cancellation is required and the listing explicitly says it is absent. A genuinely missing fact can still produce a follow-up question. In the live retest, the incompatible card disappeared and the six valid suggestions remained. [Matching fix (`0041864`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/00418641d407de19736c87757e3b688b5d28a9)
 
 ## Project documents and development history
 
-- [Project proposal and original test plan](PROPOSAL.md)
-- [Product requirements](PRD.md) · [Capacity increase documentation (`b1cd150`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/b1cd1505d5c8b688096ee7d4f1871287881a05a8)
-- [Design notes](DESIGN.md) · [No-complete-trade interface change (`095bc64`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/095bc644baaa629987a26ed8875abb2c3af74f96)
-- [Earlier AI matching instructions and validation (`6e06f77`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/6e06f773f7f0937fc03b9453ec61d18fd83c76d6)
+- [Proposal and original test plan](PROPOSAL.md)
+- [Product requirements](PRD.md) · [Capacity increase from 10 to 25 (`b1cd150`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/b1cd1505d5c8b688096ee7d4f1871287881a05a8)
+- [Design notes](DESIGN.md) · [No-complete-trade message (`095bc64`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/095bc644baaa629987a26ed8875abb2c3af74f96)
+- [Project-specific agent instructions](AGENTS.md)
+- [Clear Pool and protection against outdated responses (`1ef233c`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/1ef233c50720a2ffb4dcb4a24973edc6441be78c)
+- [Independent AI comparisons (`8dd9d57`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/8dd9d57b6d331f8d39e0e151da28409811baf159)
 - [Full commit history](https://github.com/ashmohaghegh05/campus-swap-finder/commits/main/)
