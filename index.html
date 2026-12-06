@@ -775,6 +775,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/shared-board.css">
 </head>
 
 <body>
@@ -807,6 +808,7 @@
           A third person might be the missing link.
           Start by building your group’s swap pool.
         </p>
+        <a href="#shared-board">Open shared listings and private messages</a>
       </div>
 
       <aside class="hero-card" aria-label="How the swap planner works">
@@ -1044,6 +1046,67 @@
 
       </aside>
 
+    </section>
+
+    <section id="shared-board" class="shared-board" aria-labelledby="shared-heading">
+      <p class="eyebrow">Cross-device listings and private messages</p>
+      <h2 id="shared-heading">Shared swap board</h2>
+      <p>Publish an item or ask its lister a question. Your organizer pool above stays in this browser unless you deliberately publish a separate listing below.</p>
+      <p id="shared-status" role="status" aria-live="polite">Checking whether the shared board is available…</p>
+
+      <form id="shared-auth" hidden>
+        <h3>Sign in to share and message</h3>
+        <label for="shared-email">Email</label>
+        <input id="shared-email" type="email" name="email" autocomplete="email" required maxlength="254">
+        <label for="shared-password">Password</label>
+        <input id="shared-password" type="password" name="password" autocomplete="current-password" required maxlength="128">
+        <div class="shared-actions">
+          <button class="primary-button" type="submit" value="signin">Sign in</button>
+          <button class="secondary-button" type="submit" value="signup">Create account</button>
+        </div>
+      </form>
+
+      <div id="shared-authed" hidden>
+        <div class="shared-actions">
+          <button id="shared-refresh" type="button" class="secondary-button">Refresh board and inbox</button>
+          <button id="shared-signout" type="button" class="secondary-button">Sign out</button>
+        </div>
+        <div class="shared-grid">
+          <section aria-labelledby="shared-listing-heading">
+            <form id="shared-listing-form">
+              <h3 id="shared-listing-heading">Publish a listing</h3>
+              <label for="shared-label">Display name or label</label>
+              <input id="shared-label" name="display_name" maxlength="60" required autocomplete="off">
+              <label for="shared-offer">Offering</label>
+              <input id="shared-offer" name="offer" maxlength="100" required>
+              <label for="shared-details">Offer details (optional)</label>
+              <textarea id="shared-details" name="offer_details" maxlength="240" rows="2"></textarea>
+              <label for="shared-request">Looking for</label>
+              <input id="shared-request" name="request" maxlength="100" required>
+              <label for="shared-requirements">Requirements (optional)</label>
+              <textarea id="shared-requirements" name="requirements" maxlength="240" rows="2"></textarea>
+              <p class="field-hint">Other signed-in users can see this listing. Your account email is not displayed.</p>
+              <button class="primary-button" type="submit">Publish listing</button>
+            </form>
+            <h3>Recent shared listings</h3>
+            <div id="shared-listings"></div>
+          </section>
+          <section aria-labelledby="shared-inbox-heading">
+            <h3 id="shared-inbox-heading">Private inbox</h3>
+            <div id="shared-threads"></div>
+            <div id="shared-conversation" hidden>
+              <h4 id="shared-conversation-title" tabindex="-1"></h4>
+              <p class="field-hint">Only you and the other participant can access this conversation in the app.</p>
+              <ol id="shared-messages" aria-label="Recent messages" tabindex="0"></ol>
+              <form id="shared-message-form">
+                <label for="shared-message">Message</label>
+                <textarea id="shared-message" name="body" maxlength="1000" rows="3" required></textarea>
+                <button class="primary-button" type="submit">Send message</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -2621,7 +2684,35 @@
       );
     }
 
+    window.importThirdTradeListing = function (listing) {
+      if (participants.length >= MAX_LISTINGS) {
+        return "The local swap pool is full. Remove a listing first.";
+      }
+      const id = "shared-" + listing.id;
+      if (participants.some((person) => person.id === id)) {
+        return "This listing is already in your local swap pool.";
+      }
+      const previous = participants;
+      participants = [...participants, {
+        id,
+        name: listing.display_name,
+        offer: listing.offer,
+        offerDetails: listing.offer_details,
+        request: listing.request,
+        requirements: listing.requirements
+      }];
+      if (!saveParticipants()) {
+        participants = previous;
+        return "The browser could not save this listing.";
+      }
+      invalidateMatchResults("The swap pool changed. Generate fresh suggestions for these listings.");
+      renderParticipants();
+      showPoolFeedback("Shared listing copied to this browser’s swap pool.");
+      return "Listing copied to the local swap pool.";
+    };
+
   </script>
+  <script type="module" src="/shared-board.js"></script>
 
 </body>
 </html>
