@@ -1,0 +1,47 @@
+.shared-board {
+  margin-block: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.shared-board [hidden] { display: none !important; }
+.shared-board h2, .shared-board h3 { margin-bottom: .65rem; }
+.shared-board form { display: grid; gap: .55rem; }
+.shared-board form > input, .shared-board form > textarea { width: 100%; min-width: 0; }
+.shared-board form > .primary-button { justify-self: start; }
+
+.shared-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.shared-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+
+.shared-item, #shared-conversation {
+  padding: .8rem;
+  margin-block: .7rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.shared-item > p { margin-block: .3rem; white-space: pre-wrap; }
+#shared-threads { display: grid; gap: .45rem; justify-items: start; }
+#shared-threads button[aria-pressed="true"] { background: var(--green-soft); }
+#shared-messages { max-height: 21rem; overflow: auto; padding-left: 1.4rem; }
+#shared-messages li { margin-bottom: .75rem; }
+#shared-messages p { margin-block: .2rem; white-space: pre-wrap; }
+#shared-messages time { color: var(--muted); font-size: .85rem; }
+#shared-status[data-error="true"] { color: var(--red); }
+
+@media (max-width: 760px) {
+  .shared-grid { grid-template-columns: minmax(0, 1fr); }
+}
