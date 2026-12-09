@@ -10,17 +10,17 @@ I built The Third Trade for myself, **Ash Mohaghegh**, as a Babson student organ
 
 The app uses AI to suggest which offers might satisfy other participants’ requests. The organizer reviews those suggestions, and JavaScript uses the accepted connections to find complete two- or three-person exchanges. Each result shows who gives which item to whom.
 
-The app is designed for one organizer using one browser. It does not contact participants, record their agreement, or share listings across devices.
+The original swap planner is designed for one organizer using one browser. It does not sync the private pool across devices or record trade agreements. After instructor feedback, I added a separate shared swap board where signed-in users can publish listings and message listing owners.
 
 ## How to use it
 
-1. Open the [live app](https://campus-swap-finder.vercel.app/). No account or API key is required from visitors.
+1. Open the [live app](https://campus-swap-finder.vercel.app/). No account or API key is required to use the local swap planner.
 2. Enter a participant’s name or label, what they offer, and what they want. Add details and any must-have requirements, such as a size limit or active noise cancellation.
 3. Select **Add listing**. Add at least two listings before requesting suggestions. The pool supports up to 25 listings.
 4. Select **Suggest matches with AI**. For a **Possible fit**, choose **Accept possible match** or **Not a fit**. A **Needs clarification** card can be kept for follow-up or dismissed. It cannot be used in a trade.
 5. Check **Possible exchange circles**. Results update automatically as you accept or undo matches. If two options share a participant’s item, treat them as alternatives.
 6. Use **Edit** or **Remove** to change the pool. Changes invalidate the old suggestions and circles. Request fresh suggestions afterward. Without changes, refreshing restores the saved listings and review decisions.
-7. Select **Clear Pool** and confirm to remove all listings and reviews saved by this app in the current browser.
+7. Select **Clear Pool** and confirm to remove all listings and reviews saved by the local planner in the current browser.
 
 ## How it is built
 
@@ -28,13 +28,24 @@ The app is designed for one organizer using one browser. It does not contact par
 | --- | --- |
 | HTML and CSS | Structure the form, listings, review controls, and exchange results. Adapt the layout for narrow screens. |
 | Vanilla JavaScript | Validates listings, manages review decisions, and finds complete two- and three-person exchange circles. |
-| Browser `localStorage` | Saves the pool and review decisions in the current browser, without a shared database. |
-| Vercel | Hosts the public app and the `/api/suggest-matches` serverless function. |
+| Browser `localStorage` | Saves the original planner’s pool and reviews in the current browser. |
+| Vercel | Hosts the app and the `/api/suggest-matches` and `/api/shared-config` functions. |
+| Supabase Auth and Postgres | Handle sign-in, shared listings, conversations, and messages. |
+| `@supabase/supabase-js` 2.94.1 | Connects the shared board and password-reset page to Supabase. |
 | OpenRouter API | Runs the matching model, configured as `deepseek/deepseek-v4.1-flash-1017`. |
 
-There are no third-party framework or package versions to pin. Both `fetch` calls use `try/catch` and check `response.ok`. The Vercel function reads `OPENROUTER_API_KEY` from its server environment. Participant names stay in the browser. The matching request sends offer and request descriptions, including listing details and requirements, to the server for comparison. The app does not use Supabase or a shared database.
+The app uses no front-end framework. Its explicit `fetch` calls check `response.ok` and handle errors. The Vercel matching function reads `OPENROUTER_API_KEY` from its server environment. The matching request sends offers, requests, details, and requirements without participant names. Account emails and chat messages are not sent to OpenRouter.
 
 The AI compares one person’s offer with another person’s request in a specific direction. When the number of candidate pairs is small enough, the API puts the relevant offer, request, and requirements together for each comparison. The model decides whether the descriptions are compatible, whether a required detail is missing, or whether they conflict. JavaScript then checks if the connections the organizer accepted form a closed loop.
+
+## Update after instructor feedback
+
+My instructor suggested two improvements: use Supabase and add direct chat so users can ask listing owners questions about their items. I used Supabase to build a shared swap board with private conversations. The original local planner, AI matching, and exchange rules stayed the same.
+
+1. Open the [shared swap board](https://campus-swap-finder.vercel.app/#shared-board) and sign in. The local swap planner remains available without an account.
+2. Select **Publish listing** to share an item with other signed-in users. **Copy to local swap pool** adds a copy to the planner without syncing the private pool or its review decisions.
+3. Select **Message lister** to ask about an item. The listing owner can open the conversation and reply from the **Private inbox**. Database access rules restrict each conversation to its two participants.
+4. Select [**Forgot password?**](https://campus-swap-finder.vercel.app/reset-password.html) to request a reset link. The page is deployed, but live email delivery was not verified.
 
 ## What I learned
 
@@ -44,7 +55,7 @@ The AI compares one person’s offer with another person’s request in a specif
 
 ## Tests
 
-The [proposal](PROPOSAL.md#what-i-do-not-know-yet) records eight early checks of the isolated exchange logic. The results below separate early checks, live app tests, and simulated failures. The final-build results identify which checks were rerun after the last app-code change.
+The [proposal](PROPOSAL.md#what-i-do-not-know-yet) records eight early checks of the isolated exchange logic. The results below separate early checks, live app tests, and simulated failures. The December 3 results are the baseline from before the shared-board update.
 
 ### Earlier live regression — December 1, 2026
 
@@ -88,9 +99,9 @@ These checks ran on the deployed page. I used the browser Console to temporarily
 | Unknown listing ID | **Passed.** The page rejected the suggestion, displayed an error with a way to retry, and kept both listings. No match card was created from the invalid ID. |
 | Long explanation | **Passed.** The explanation and a long unbroken string wrapped inside the card on desktop and in a phone-sized view. There was no sideways scrolling in the phone-sized view, and both review buttons remained usable. |
 
-### Final-build verification — December 3, 2026
+### Original planner verification — December 3, 2026
 
-The checks below targeted the deployed app and source after the last app-code change, [`8dd9d57`](https://github.com/ashmohaghegh05/campus-swap-finder/commit/8dd9d57b6d331f8d39e0e151da28409811baf159).
+The checks below targeted the deployed original planner and matching API at commit [`8dd9d57`](https://github.com/ashmohaghegh05/campus-swap-finder/commit/8dd9d57b6d331f8d39e0e151da28409811baf159).
 
 | Test | How it was run | Observed result |
 | --- | --- | --- |
@@ -102,7 +113,15 @@ The checks below targeted the deployed app and source after the last app-code ch
 | Unreadable JSON and unknown IDs | Local UI simulation using the deployed page’s HTML | Broken JSON and an unknown-only reply produced no suggestion cards and kept the listings. Retrying with a valid **simulated** reply worked. |
 | Missing key, rejected key, and truncated answer | Local server simulation using the final API source | A missing key returned `503`. A simulated upstream `401` and a simulated truncated model reply each returned `502` with a retry message. No partial suggestion was shown for the truncated reply. The live key was not changed for these checks. |
 
-These results document the final-build checks that were run. They do not establish a full private-window rerun of every proposal test after the last code change.
+These results don’t establish a full private-window rerun of every proposal test after the shared-board update.
+
+### Verification after instructor feedback
+
+| Check | Result |
+| --- | --- |
+| Shared board and Supabase configuration | The deployed page included the shared board, and the configuration endpoint identified the intended Supabase project. |
+| Private chat and access rules | Local tests passed for exchanging messages between two accounts and blocking unrelated accounts. A live two-account test was not recorded. |
+| Password recovery | The reset page and its link were verified on the live site. A simulated reset flow passed locally. The live email request returned `429` (rate limited), so email delivery and a complete live reset were not verified. |
 
 ## User test
 
