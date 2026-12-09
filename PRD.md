@@ -4,7 +4,7 @@
 
 The Third Trade is a campus item-swap planner for **Ash Mohaghegh**, a Babson student organizing swaps for a small group. It helps me compare what people have with what they want and understand exactly who would give and receive each item.
 
-The app supports **up to 25 listings** in one browser. The name refers to the third person who can make a trade possible when a direct swap won’t work. An individual exchange involves **two or three people**, even when the pool is larger.
+The original swap planner supports **up to 25 listings** in one browser. The name refers to the third person who can make a trade possible when a direct swap won’t work. An individual exchange involves **two or three people**, even when the pool is larger.
 
 ## User flow
 
@@ -53,9 +53,9 @@ Accepting a suggestion means the organizer considers the descriptions compatible
 
 Each listing contains a unique internal ID, a display name or label, an offered item, optional offer details, a wanted item, and optional requirements. The app also saves the organizer’s review decisions.
 
-Display names stay in the browser. The browser sends listing IDs, item descriptions, and requirements to `/api/suggest-matches`. The Vercel function sends the item information and anonymous pair references to the OpenRouter model. For up to 30 candidate pairs, it sends explicit offer–request comparisons. For larger sets, it sends a compact list of listings and allowed pair references.
+The matching request does not include display names. The browser sends listing IDs, item descriptions, and requirements to `/api/suggest-matches`. The Vercel function sends the item information and anonymous pair references to the OpenRouter model. For up to 30 candidate pairs, it sends explicit offer–request comparisons. For larger sets, it sends a compact list of listings and allowed pair references.
 
-`OPENROUTER_API_KEY` is read from the Vercel environment and must not appear in browser code or the repository. Every `fetch` must be inside `try/catch` and check `response.ok`. The app does not use a shared database or visitor accounts.
+`OPENROUTER_API_KEY` is read from the Vercel environment and must not appear in browser code or the repository. Every `fetch` must be inside `try/catch` and check `response.ok`. The local planner does not require an account or use a shared database for its private pool. The separate shared board uses Supabase Auth for sign-in and Supabase Postgres for shared listings, conversations, and messages. Shared listing labels are stored in Supabase. Account emails and chat messages are not sent to OpenRouter.
 
 ## Acceptance tests
 
@@ -108,8 +108,22 @@ In Yota Fukui’s user test, the model labeled headphones without active noise c
 - Added the confirmed **Clear Pool** action and protection against older requests restoring invalid results after the pool changes. [Interface update (`1ef233c`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/1ef233c50720a2ffb4dcb4a24973edc6441be78c)
 - The model found the desk lamp–table light match with two listings but missed it when two unrelated listings were added. I revised the instructions to judge each direction independently and put each offer and request side by side for small candidate sets. I kept the compatibility decision with the model rather than hard-coding a lamp match. The live retest returned the lamp match and excluded the wired-only headphones. [API revision (`8dd9d57`)](https://github.com/ashmohaghegh05/campus-swap-finder/commit/8dd9d57b6d331f8d39e0e151da28409811baf159)
 
+### Scope change after instructor feedback
+
+My instructor suggested using Supabase and adding direct chat so users can ask listing owners questions about their items. I added a shared swap board separately from the original planner.
+
+- **Shared listings.** Signed-in users can publish their own listings, see active listings from other users across devices, and archive their own listings.
+- **Private chat.** A signed-in user can select **Message lister** on someone else’s listing. The owner can reply from the **Private inbox**. Database access rules restrict reading and sending messages to the two participants.
+- **Original planner stays the same.** The local planner still works without signing in. It keeps its 25-listing limit and two- or three-person exchange rules. Users can copy a shared listing into the private pool, but the private pool and review decisions do not sync across devices.
+
+#### Acceptance checks for the shared board
+
+- Account A publishes a listing and Account B can see it from a separate browser session.
+- Account B messages Account A about that listing. Account A replies from the inbox and Account B can read the reply.
+- An unrelated signed-in account cannot read or send messages in that conversation.
+- A signed-out visitor can still add listings to the local planner and use AI matching once the pool has at least two listings.
+
 ## Later list
 
-- Shared accounts so participants can enter and manage their own listings.
-- Cross-device syncing so an organizer can continue on another device.
+- Cross-device syncing for the organizer’s private pool and review decisions.
 - Exchange circles with four or more participants.
