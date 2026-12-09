@@ -118,3 +118,16 @@ A first-time organizer can add a listing, distinguish an offer from a request, a
 The original design supported 10 listings and proposed a **Find Trades** action. The pool later expanded to 25, as recorded in `PRD.md`, and the live interface now updates exchanges automatically as review decisions change. Individual exchange circles remain limited to two or three people.
 
 Shared accounts, cross-device syncing, messaging, photos, payments, shipping, ratings, and longer trade cycles are outside the current design.
+
+
+## Shared board and private chat
+
+My instructor suggested using Supabase and adding direct chat so users can ask listing owners about their items. I added a separate shared board below the original planner. A link near the top of the page takes users directly to it. The original planner layout, AI review controls, and exchange results stayed the same.
+
+- **Signed out.** The shared board shows a sign-in form. Visitors can still use the original planner without an account.
+- **Signed in.** Users can publish a listing, browse active listings, or open their private inbox. Each listing shows what the owner offers and what they are looking for.
+- **Listing actions.** On another person’s listing, **Message lister** opens a conversation about that item. Owners see **Archive listing** on their own listings. **Copy to local swap pool** adds a copy without changing the shared listing.
+- **Private inbox.** Each conversation is labeled with its item. Messages show who sent them, and the reply field stays below the conversation.
+- **Empty and error states.** The board explains when there are no listings or conversations. If the connection fails, it shows an error and leaves the local planner available.
+- **Password reset.** **Forgot password?** opens a separate page where users can request a reset link and choose a new password after opening a valid link.
+- **Phone layout.** The listings and inbox sit side by side on wider screens and stack vertically on phones.
