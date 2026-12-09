@@ -106,3 +106,11 @@ exchanges with four or more participants on the Later list.
   Keep this separate from developer testing.
 - Keep commits small and reviewable. If the agent makes the same mistake
   twice, add a rule here that would prevent it.
+
+
+  ## Shared board and chat
+
+- Keep the Supabase shared board separate from the original local planner. The planner must remain usable without sign-in. Preserve its 25-listing limit, AI matching, and two- or three-person exchange rules.
+- Use Supabase Auth for shared-board accounts and Supabase Postgres for shared listings, conversations, and messages. Enforce listing ownership and conversation privacy through database access rules, not just by hiding buttons.
+- Keep the Supabase secret key and `OPENROUTER_API_KEY` out of browser code and GitHub. Use only the Supabase publishable key in the browser. Do not send account emails or chat messages to OpenRouter.
+- When changing the shared board, test publishing and visibility with two separate accounts. Test that the listing owner can reply and that an unrelated account cannot read or send messages in the conversation. Record simulated tests separately from live results in the README.
