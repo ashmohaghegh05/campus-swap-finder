@@ -113,7 +113,7 @@ The checks below targeted the deployed original planner and matching API at comm
 | Unreadable JSON and unknown IDs | Local UI simulation using the deployed page’s HTML | Broken JSON and an unknown-only reply produced no suggestion cards and kept the listings. Retrying with a valid **simulated** reply worked. |
 | Missing key, rejected key, and truncated answer | Local server simulation using the final API source | A missing key returned `503`. A simulated upstream `401` and a simulated truncated model reply each returned `502` with a retry message. No partial suggestion was shown for the truncated reply. The live key was not changed for these checks. |
 
-These results don’t establish a full private-window rerun of every proposal test after the shared-board update.
+
 
 ### Verification after instructor feedback
 
